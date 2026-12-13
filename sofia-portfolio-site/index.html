@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,8 +26,146 @@
 <style>
   body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
   a { color: var(--color-accent-700); text-decoration: none; }
-  a:hover { color: var(--color-accent); }
-  *:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  a:hover { color: var(--color-accent-800); }
+  *:focus-visible { outline: 2px solid var(--color-accent-700); outline-offset: 2px; }
+  .btn-primary { color: var(--color-accent-700); border-color: var(--color-accent-700); }
+  .btn-primary:hover { color: var(--color-accent-800); }
+  .skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--color-text); color: var(--color-bg) !important; font-size: 14px; border-radius: 2px; }
+  .skip-link:focus { top: 12px; }
+  #main:focus { outline: none; }
+  [data-route-focus]:focus { outline: none; }
+  [data-kf] { --kf-gold: #7d5411; }
+  [data-kf] .kf-ch { padding: clamp(64px, 8vw, 112px) 0; }
+  [data-kf] .kf-tint { background: var(--color-surface); }
+  [data-kf] .kf-dark { background: #1c1b19; color: #f3f2f2; --kf-gold: #e1ad66; }
+  [data-kf] .kf-in { max-width: 1120px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+  [data-kf] p { margin: 0; }
+  [data-kf] .kf-eb { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--kf-gold); }
+  [data-kf] .kf-h2 { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.08; max-width: 22ch; text-wrap: balance; }
+  [data-kf] .kf-h3 { margin: 48px 0 18px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; }
+  [data-kf] .kf-h3 em { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 15px; color: var(--color-neutral-700); }
+  [data-kf] .kf-lede { margin-top: 24px; max-width: 68ch; font-size: 18px; line-height: 1.65; }
+  [data-kf] .kf-big { font-family: var(--font-heading); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.25; text-wrap: pretty; }
+  [data-kf] .kf-cite { margin-top: 14px; font-size: 14px; color: var(--color-neutral-700); }
+  [data-kf] .kf-note { margin-top: 32px; max-width: 72ch; font-size: 15px; line-height: 1.65; padding-left: 16px; border-left: 2px solid var(--kf-gold); }
+  [data-kf] .kf-note strong, [data-kf] .kf-open strong { font-weight: 600; }
+  [data-kf] .kf-glance { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; }
+  [data-kf] .kf-glance-side { display: grid; gap: 28px; font-size: 16px; line-height: 1.65; }
+  [data-kf] .kf-cols { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; font-size: 16px; line-height: 1.7; }
+  [data-kf] .kf-stats { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
+  [data-kf] .kf-stats > div { border-top: 1px solid rgba(243, 242, 242, 0.25); padding-top: 18px; font-size: 15px; line-height: 1.55; }
+  [data-kf] .kf-stats-light > div { border-top-color: var(--color-divider); }
+  [data-kf] .kf-num { font-family: var(--font-heading); font-size: clamp(56px, 6.4vw, 88px); line-height: 1; color: var(--kf-gold); margin-bottom: 10px; font-variant-numeric: lining-nums; }
+  [data-kf] .kf-cards3 { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  [data-kf] .kf-card { padding: 24px; background: var(--color-bg); border: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6; }
+  [data-kf] .kf-tint .kf-card { background: #f8f7f7; }
+  [data-kf] .kf-card-t { margin-bottom: 8px; font-family: var(--font-heading); font-size: 22px; line-height: 1.2; }
+  [data-kf] .kf-findings { margin: 0; padding: 0; list-style: none; counter-reset: kf; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  [data-kf] .kf-findings li { counter-increment: kf; display: grid; grid-template-columns: 40px 1fr; padding: 16px 0; border-top: 1px solid var(--color-divider); font-size: 16px; line-height: 1.6; }
+  [data-kf] .kf-findings li::before { content: counter(kf, decimal-leading-zero); font-size: 13px; font-weight: 600; color: var(--kf-gold); padding-top: 3px; }
+  [data-kf] .kf-shifts { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  [data-kf] .kf-shifts li { padding: 32px; background: #f8f7f7; border: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; }
+  [data-kf] .kf-shifts li > p + .kf-eb { margin-top: 20px; }
+  [data-kf] .kf-shift-n { font-family: var(--font-heading); font-size: 40px; line-height: 1; color: var(--kf-gold); margin-bottom: 20px !important; }
+  [data-kf] .kf-was { color: var(--color-neutral-700); }
+  [data-kf] .kf-sol-eb { margin-top: auto !important; padding-top: 20px; border-top: 1px solid var(--color-divider); }
+  [data-kf] .kf-shifts li > .kf-eb.kf-sol-eb { margin-top: 24px; }
+  [data-kf] .kf-sol { font-family: var(--font-heading); font-size: 23px; line-height: 1.3; }
+  [data-kf] .kf-player { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(220px, 1fr); gap: 32px; align-items: start; }
+  [data-kf] .kf-player video { width: 100%; aspect-ratio: 1280 / 638; background: #000; display: block; }
+  [data-kf] .kf-chaps ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(243, 242, 242, 0.2); }
+  [data-kf] .kf-chaps li { border-bottom: 1px solid rgba(243, 242, 242, 0.2); }
+  [data-kf] .kf-chaps button { width: 100%; min-height: 44px; display: flex; gap: 14px; align-items: center; padding: 8px 4px; background: none; border: 0; color: #d7d3d3; font: 15px var(--font-body); text-align: left; cursor: pointer; }
+  [data-kf] .kf-chaps button:hover, [data-kf] .kf-chaps button[data-on="true"] { color: #f3f2f2; }
+  [data-kf] .kf-chaps button[data-on="true"] .kf-chap-t { color: #1c1b19; background: #e1ad66; }
+  [data-kf] .kf-chap-t { min-width: 44px; padding: 2px 6px; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; border: 1px solid rgba(243, 242, 242, 0.35); border-radius: 2px; }
+  [data-kf] .kf-proto { margin-top: 20px; font-size: 15px; }
+  [data-kf] .kf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [data-kf] .kf-tabs { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 8px; }
+  [data-kf] .kf-tabs button { min-height: 44px; padding: 8px 16px; display: inline-flex; gap: 10px; align-items: center; background: transparent; border: 1px solid var(--color-divider); border-radius: 22px; font: 15px var(--font-body); color: var(--color-text); cursor: pointer; }
+  [data-kf] .kf-tabs button span { font-size: 12px; font-weight: 600; color: var(--kf-gold); }
+  [data-kf] .kf-tabs button[aria-pressed="true"] { background: #1c1b19; border-color: #1c1b19; color: #f3f2f2; }
+  [data-kf] .kf-tabs button[aria-pressed="true"] span { color: #e1ad66; }
+  [data-kf] .kf-scen .kf-h3 { margin-top: 32px; }
+  [data-kf] .kf-flow { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; position: relative; }
+  [data-kf] .kf-flow li { position: relative; padding: 20px 18px 22px; background: #f8f7f7; border: 1px solid var(--color-divider); border-top: 3px solid var(--kf-gold); font-size: 14px; line-height: 1.55; }
+  [data-kf] .kf-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--kf-gold); font-size: 18px; }
+  [data-kf] .kf-step-t { margin-bottom: 6px !important; font-weight: 600; font-size: 15px; }
+  [data-kf] .kf-tag { margin-top: 10px !important; font-weight: 600; color: var(--kf-gold); }
+  [data-kf] .kf-loop { margin-top: 40px; padding: 24px 28px; border: 1px dashed var(--color-accent-700); background: var(--color-surface); }
+  [data-kf] .kf-loop ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; }
+  [data-kf] .kf-figlink { margin-top: 20px; }
+  [data-kf] .kf-figlink button { min-height: 44px; padding: 0; background: none; border: 0; font: 15px var(--font-body); color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; cursor: zoom-in; }
+  [data-kf] .kf-versions { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 2px solid var(--kf-gold); }
+  [data-kf] .kf-versions li { padding: 18px 18px 0 0; font-size: 14px; line-height: 1.55; position: relative; }
+  [data-kf] .kf-versions li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--kf-gold); }
+  [data-kf] .kf-versions span { display: block; margin-bottom: 6px; font-family: var(--font-heading); font-size: 26px; line-height: 1; }
+  [data-kf] .kf-next { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; }
+  [data-kf] .kf-next .kf-lede { margin-top: 0; }
+  [data-kf] .kf-open { margin: 0; padding-left: 20px; display: grid; gap: 12px; font-size: 16px; line-height: 1.65; }
+  [data-kf] .kf-dark .kf-lede, [data-kf] .kf-dark .kf-stats p:not(.kf-num) { color: #e4e1e1; }
+  [data-kf] .kf-dark a { color: #e1ad66; }
+  @media (max-width: 900px) {
+    [data-kf] .kf-flow { grid-template-columns: 1fr; gap: 20px; }
+    [data-kf] .kf-flow li:not(:last-child)::after { content: "↓"; right: auto; left: 24px; top: auto; bottom: -22px; transform: none; }
+    [data-kf] .kf-player { grid-template-columns: 1fr; }
+    [data-kf] .kf-versions { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--kf-gold); }
+    [data-kf] .kf-versions li { padding: 0 0 20px 24px; }
+    [data-kf] .kf-versions li::before { top: 4px; left: -7px; }
+  }
+  @media (max-width: 760px) {
+    [data-kf] .kf-in { padding: 0 20px; }
+    [data-kf] .kf-glance, [data-kf] .kf-cols, [data-kf] .kf-cards3, [data-kf] .kf-findings, [data-kf] .kf-shifts, [data-kf] .kf-next { grid-template-columns: 1fr; gap: 24px; }
+    [data-kf] .kf-findings { gap: 0; }
+    [data-kf] .kf-stats { grid-template-columns: 1fr 1fr; gap: 24px; }
+    [data-kf] .kf-shifts li { padding: 24px; }
+    [data-kf] figure [data-m="stack"] { grid-template-columns: 1fr !important; }
+  }
+  [data-hero] { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: calc(100svh - 72px); background: #1c1b19; color: #f3f2f2; overflow: hidden; }
+  [data-hero][data-solo="true"] { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  [data-hero-text] { display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(64px, 9vw, 112px) 40px clamp(48px, 7vw, 88px) max(5vw, 40px); position: relative; z-index: 2; min-width: 0; }
+  [data-hero][data-solo="true"] [data-hero-text] { max-width: 1200px; width: 100%; margin: 0 auto; padding-left: 40px; }
+  [data-hero] h1 { margin: 0; font-family: var(--font-heading); font-weight: 400; line-height: 1; letter-spacing: -0.01em; color: #f3f2f2; }
+  [data-hero] a { color: #e1ad66; }
+  [data-hero] a:focus-visible, [data-hero] button:focus-visible, [data-dark] a:focus-visible { outline-color: #e1ad66; }
+  [data-hero-media] { position: relative; min-height: 100%; }
+  [data-hero-media] video, [data-hero-media] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  [data-hero-media]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1c1b19 0%, rgba(28, 27, 25, 0) 30%); pointer-events: none; }
+  [data-hero-pause] { position: absolute; right: max(5vw, 16px); bottom: 28px; z-index: 3; min-height: 44px; padding: 0 18px; border: 1px solid rgba(243, 242, 242, 0.55); border-radius: 22px; background: rgba(28, 27, 25, 0.65); color: #f3f2f2; font: 14px var(--font-body); cursor: pointer; }
+  [data-hero-pause]:hover { background: rgba(28, 27, 25, 0.9); }
+  [data-dark] { background: #1c1b19; color: #f3f2f2; }
+  [data-dark] .btn-primary { color: #e1ad66; border-color: #e1ad66; }
+  [data-dark] .btn-secondary { color: #f3f2f2; border-color: rgba(243, 242, 242, 0.45); }
+  [data-dark] .btn-primary:hover { color: #f3f2f2; }
+  [data-hero-media][data-kind="img"] video { background: transparent; }
+  [data-hero-media][data-kind="img"] img, [data-hero-media][data-kind="img"] video { object-fit: contain; padding: clamp(32px, 5vw, 64px) max(5vw, 40px) clamp(32px, 5vw, 64px) 0; box-sizing: border-box; }
+  [data-hero-media][data-kind="img"]::after { display: none; }
+  [data-hero]:has([data-kind="img"]) { min-height: min(72svh, 680px); }
+  [data-hero-media][data-kind="chart"] img { object-fit: contain; object-position: right center; padding: 24px max(3vw, 24px) 24px 0; box-sizing: border-box; }
+  @media (max-width: 760px) {
+    [data-hero] { grid-template-columns: minmax(0, 1fr); }
+    [data-hero-media][data-kind="img"] { position: relative; inset: auto; height: 62vw; order: -1; }
+    [data-hero-media][data-kind="img"] img, [data-hero-media][data-kind="img"] video { padding: 24px 20px 0; }
+    [data-hero]:has([data-kind="img"]) { min-height: 0; }
+    [data-hero-media][data-kind="chart"] { position: relative; inset: auto; height: 118vw; order: -1; }
+    [data-hero-media][data-kind="chart"] img { object-fit: contain; object-position: center; padding: 16px 8px 0 0; }
+    [data-hero-media][data-kind="chart"]::after { display: none; }
+    [data-hero]:has([data-kind="chart"]) { min-height: 0; }
+    [data-hero]:has([data-kind="chart"]) [data-hero-text] { padding-top: 8px; }
+    [data-hero]:has([data-kind="img"]) [data-hero-pause] { position: static; justify-self: start; margin: 0 20px 40px; }
+    [data-hero]:has([data-kind="img"]) [data-hero-text] { padding-top: 24px; }
+    [data-hero-media] { position: absolute; inset: 0; }
+    [data-hero-media]::after { background: linear-gradient(180deg, rgba(28, 27, 25, 0.2) 0%, rgba(28, 27, 25, 0.6) 45%, rgba(28, 27, 25, 0.94) 100%); }
+    [data-hero-text], [data-hero][data-solo="true"] [data-hero-text] { padding: 120px 20px 48px; }
+    [data-hero-pause] { top: 16px; bottom: auto; }
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-hero-media] video, [data-hero-media] img { animation: cs-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+      @keyframes cs-drift { to { transform: scale(1.08); } }
+    }
+  }
+  [data-rf] a:focus-visible { outline: 2px solid var(--color-accent-700); outline-offset: 3px; border-radius: 1px; }
   ::selection { background: var(--color-accent-200); }
   [data-hideconfirm="true"] [data-confirm] { display: none !important; }
   @media (max-width: 720px) {
@@ -113,15 +251,16 @@
 
 <div data-hideconfirm="{{ hideConfirm }}" onClick="{{ linkNav }}" style="background: var(--color-bg); min-height: 100vh">
 
-  <nav data-m="nav" style="position: sticky; top: 0; z-index: 20; display: flex; align-items: baseline; gap: 28px; padding: 18px 40px; background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-divider)">
-    <a href="#/" data-m="logo" style="font-family: var(--font-heading); font-weight: 600; font-size: 30px; letter-spacing: 0.01em; margin-right: auto; color: var(--color-text)">Sofia E Mattson</a>
-    <a href="#/work" data-m="navlink" style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text);" style-hover="color: var(--color-accent)">Work</a>
-    <a href="#/about" data-m="navlink" style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text);" style-hover="color: var(--color-accent)">About</a>
-    <a href="#/contact" data-m="navlink" style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text);" style-hover="color: var(--color-accent)">Contact</a>
+  <a href="#main" class="skip-link" onClick="{{ skipToMain }}">Skip to main content</a>
+  <nav data-m="nav" style="position: sticky; top: 0; z-index: 20; display: flex; align-items: baseline; gap: 28px; padding: 18px 40px; background: rgba(28, 27, 25, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(243, 242, 242, 0.12)">
+    <a href="#/" data-m="logo" style="font-family: var(--font-heading); font-weight: 600; font-size: 30px; letter-spacing: 0.01em; margin-right: auto; color: #f3f2f2">Sofia E Mattson</a>
+    <a href="#/work" data-m="navlink" style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #f3f2f2;" style-hover="color: #e1ad66">Work</a>
+    <a href="#/about" data-m="navlink" style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #f3f2f2;" style-hover="color: #e1ad66">About</a>
+    <a href="#/contact" data-m="navlink" style="font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #f3f2f2;" style-hover="color: #e1ad66">Contact</a>
     <button data-m="burger" onClick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menuOpen }}" style="display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 10px; margin-right: -10px; background: none; border: none; cursor: pointer;">
-      <span style="display: block; height: 1.5px; background: var(--color-text);"></span>
-      <span style="display: block; height: 1.5px; background: var(--color-text);"></span>
-      <span style="display: block; height: 1.5px; background: var(--color-text);"></span>
+      <span style="display: block; height: 1.5px; background: #f3f2f2;"></span>
+      <span style="display: block; height: 1.5px; background: #f3f2f2;"></span>
+      <span style="display: block; height: 1.5px; background: #f3f2f2;"></span>
     </button>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <div data-m="menu" style="position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; padding: 4px 20px 16px; background: var(--color-bg); border-bottom: 1px solid var(--color-divider); box-shadow: 0 8px 20px rgba(0,0,0,0.06);">
@@ -132,23 +271,37 @@
     </sc-if>
   </nav>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============ HOME ============ -->
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-    <header id="top" data-m="sec" data-screen-label="Home" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px 56px;">
+    <header id="top" data-hero="" data-screen-label="Home">
+      <div data-hero-text="">
+        <p style="margin: 0; font-size: 14px; font-weight: 600; color: #e1ad66;">Researcher &amp; designer · Health · Emerging technology</p>
+        <h1 data-m="h1" style="font-size: clamp(42px, 5.6vw, 78px); max-width: 15ch; text-wrap: balance;">Research and design strategist for emerging technology and wellbeing.</h1>
+        <p style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px;"><a href="#/work">See the work ↓</a><a href="#/about">More about me →</a></p>
+      </div>
+      <div data-hero-media="">
+        <video ref="{{ heroVidRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" poster="assets/leaf-lumen-orchid-still.jpg" aria-label="An orchid in a Leaf Lumen pot; the cove light shifts from white to red.">
+          <source src="assets/leaf-lumen-orchid.mp4" type="video/mp4">
+        </video>
+      </div>
+      <button type="button" data-hero-pause="" onClick="{{ heroToggle }}" aria-pressed="{{ heroPaused }}">{{ heroPauseLabel }}</button>
+    </header>
+
+    <section data-m="sec" data-screen-label="Home intro" style="max-width: 1120px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) 40px 40px;">
       <div data-m="bio" style="display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 64px; align-items: end;">
         <div>
-          <p style="margin: 0 0 32px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-600);">RESEARCHER &amp; DESIGNER · HEALTH · EMERGING TECHNOLOGY</p>
-          <h1 data-m="h1" style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; max-width: 34ch; text-wrap: balance">Research and design strategist for emerging technology and wellbeing.</h1>
           <p style="margin: 28px 0 0; font-size: 17px; line-height: 1.7; max-width: 60ch; text-wrap: pretty;">I'm Sofia Mattson. I hold an M.S. in Human-Environment Relations from Cornell University, after a B.S. in Psychology with Honors with Distinction and post-baccalaureate work in neuroscience and clinical research. I study how people experience hospitals, workplaces, public spaces, and their virtual counterparts, then turn that evidence into design and strategy. I'm looking for teams, from product and strategy groups to consultancies and think tanks, where human experience shapes how we innovate.</p>
           <p style="margin: 22px 0 0;"><a href="#/about" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">More about me →</a></p>
         </div>
-        <img src="./assets/img_1349-muqjb9w5-foqi-web.jpg" alt="img_1349" width="1322" height="1595" style="max-width: 100%; height: auto; display: block; object-fit: cover; width: 1322px; aspect-ratio: 1322 / 1595">
+        <img src="./assets/img_1349-muqjb9w5-foqi-web.jpg" alt="Sofia Mattson seated on a red chair in a white-paneled room" width="1322" height="1595" style="max-width: 100%; height: auto; display: block; object-fit: cover; width: 1322px; aspect-ratio: 1322 / 1595; object-position: 76.7984% 46.0558%; object-view-box: inset(16.8817% 8.5043% 19.7731% 28.1497%)">
       </div>
-    </header>
+    </section>
 
-    <section id="work" data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 24px 40px 0; scroll-margin-top: 72px;">
+    <section id="work" data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 56px 40px 0; scroll-margin-top: 72px;">
       <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--color-divider);">
-        <h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;">Work</h2>
+        <h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(36px, 4.4vw, 54px); line-height: 1.05;">Work</h2>
         <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-neutral-700);">{{ countLabel }}</span>
         <div role="group" aria-label="Project view" style="margin-left: auto; display: flex;">
           <button onClick="{{ setGrid }}" aria-pressed="{{ isGrid }}" style="font-family: var(--font-body); font-size: 13px; line-height: 1; min-height: 36px; padding: 8px 14px; border-radius: 2px 0 0 2px; cursor: pointer; background: {{ gridBtn.bg }}; color: {{ gridBtn.fg }}; border: 1px solid var(--color-text);">Grid</button>
@@ -158,13 +311,7 @@
 
       <div style="display: grid; gap: 14px; padding: 22px 0 8px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-          <span style="width: 72px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-600); font-weight: 600;">Domain</span>
-          <sc-for list="{{ domainChips }}" as="c" hint-placeholder-count="8">
-            <button onClick="{{ c.onClick }}" aria-pressed="{{ c.pressed }}" style="font-family: var(--font-body); font-size: 13px; line-height: 1; padding: 8px 12px; border-radius: 2px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}; border: 1px solid {{ c.bd }};">{{ c.label }}</button>
-          </sc-for>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-          <span style="width: 72px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-600); font-weight: 600;">Medium</span>
+          <span style="width: 72px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">Medium</span>
           <sc-for list="{{ mediumChips }}" as="c" hint-placeholder-count="6">
             <button onClick="{{ c.onClick }}" aria-pressed="{{ c.pressed }}" style="font-family: var(--font-body); font-size: 13px; line-height: 1; padding: 8px 12px; border-radius: 2px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}; border: 1px solid {{ c.bd }};">{{ c.label }}</button>
           </sc-for>
@@ -178,7 +325,7 @@
               <a href="{{ p.href }}" data-m="lrow" style="display: grid; grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1fr) 20px; gap: 6px 24px; align-items: baseline; padding: 18px 0; color: var(--color-text);" style-hover="color: var(--color-accent-700)">
                 <span style="font-size: 12px; color: var(--color-accent-700); font-variant-numeric: tabular-nums;">{{ p.num }}</span>
                 <span style="font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.2;">{{ p.title }}</span>
-                <span data-m="lmeta" style="font-size: 11px; line-height: 1.7; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-neutral-700);"><span style="color: var(--color-accent-700);">{{ p.domains }}</span> / {{ p.media }}</span>
+                <span data-m="lmeta" style="font-size: 11px; line-height: 1.7; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-neutral-700);">{{ p.media }}</span>
                 <span data-m="larr" aria-hidden="true" style="justify-self: end;">→</span>
               </a>
             </li>
@@ -190,7 +337,7 @@
         <sc-for list="{{ cards }}" as="p" hint-placeholder-count="9">
           <a href="{{ p.href }}" style="display: flex; flex-direction: column; gap: 14px; color: var(--color-text);" style-hover="color: var(--color-accent-700)">
             <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}">
-              <img data-img="{{ p.img }}" alt="{{ p.title }}" class="plate" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: {{ p.pos }}; display: block;">
+              <img data-img="{{ p.img }}" alt="" class="plate" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: {{ p.pos }}; display: block;">
             </sc-if>
             <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}">
               <div class="plate" style="width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: flex-end; gap: 4px; padding: 24% 18px 18px; background: var(--color-surface);">
@@ -198,34 +345,42 @@
               </div>
             </sc-if>
             <div style="display: flex; align-items: baseline; gap: 12px;">
-              <span style="font-size: 12px; color: var(--color-accent-600); font-variant-numeric: tabular-nums;">{{ p.num }}</span>
+              <span style="font-size: 12px; color: var(--color-accent-700); font-variant-numeric: tabular-nums;">{{ p.num }}</span>
               <span style="font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.15;">{{ p.title }}</span>
             </div>
             <p style="margin: -4px 0 0; font-size: 15px; line-height: 1.55; font-style: italic; color: var(--color-neutral-800); text-wrap: pretty;">{{ p.hook }}</p>
-            <p style="margin: 0; font-size: 11px; line-height: 1.7; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-neutral-600);"><span style="color: var(--color-accent-700);">{{ p.domains }}</span> / {{ p.media }}</p>
+            <p style="margin: 0; font-size: 11px; line-height: 1.7; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-neutral-700);">{{ p.media }}</p>
           </a>
         </sc-for>
       </div>
       </sc-if>
       <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 32px 0 0; font-size: 15px; color: var(--color-neutral-700);">No projects match both filters. <button onClick="{{ clearFilters }}" style="font: inherit; color: var(--color-accent-700); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline;">Clear filters</button></p>
+        <p style="margin: 32px 0 0; font-size: 15px; color: var(--color-neutral-700);">No projects match this filter. <button onClick="{{ clearFilters }}" style="font: inherit; color: var(--color-accent-700); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline;">Clear filters</button></p>
       </sc-if>
     </section>
   </sc-if>
 
   <!-- ============ ABOUT ============ -->
   <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
-    <section data-m="sec" data-screen-label="About" style="max-width: 1120px; margin: 0 auto; padding: 72px 40px 0;">
-      <div style="padding-bottom: 18px; border-bottom: 1px solid var(--color-divider);">
-        <h1 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;">About</h1>
+    <header data-hero="" data-screen-label="About hero">
+      <div data-hero-text="">
+        <p style="margin: 0; font-size: 14px; font-weight: 600; color: #e1ad66;">Researcher &amp; designer · Health · Emerging technology</p>
+        <h1 data-m="h1" style="font-size: clamp(56px, 8vw, 112px);">About</h1>
+        <p style="margin: 8px 0 0; font-size: 15px;"><a href="#listen" onClick="{{ toListen }}">Hear me play ↓</a></p>
       </div>
+      <div data-hero-media="">
+        <video ref="{{ heroVidRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" poster="assets/about-hero-still.jpg" aria-label="Close-up of Sofia's hands playing the strings of a harp." src="assets/about-hero.mp4" style="object-position: center 45%;"></video>
+      </div>
+      <button type="button" data-hero-pause="" onClick="{{ heroToggle }}" aria-pressed="{{ heroPaused }}">{{ heroPauseLabel }}</button>
+    </header>
+    <section data-m="sec" data-screen-label="About" style="max-width: 1120px; margin: 0 auto; padding: 24px 40px 0;">
       <div data-m="stack" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; padding-top: 44px; align-items: start;">
         <div>
           <img src="assets/portrait-c-web.jpg" alt="Portrait of Sofia Mattson" class="plate" style="width: 100%; height: auto; display: block; border-radius: {{ portraitRadius }};">
           <p style="margin: 20px 0 0;"><a href="#Sofia-Mattson-CV.pdf" class="btn btn-primary btn-block" style="display: inline-flex; width: 100%; box-sizing: border-box;">Download CV</a></p>
           <div data-m="stack" style="display: grid; grid-template-columns: 1fr; gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--color-divider);">
             <div>
-              <h3 style="margin: 0 0 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-600); font-weight: 600;">Teaching &amp; Service</h3>
+              <h2 style="margin: 0 0 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">Teaching &amp; Service</h2>
               <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;">
                 <li style="font-size: 15px; line-height: 1.6;"><strong style="font-weight: 600;">Teaching Assistant</strong><br>DEA 1112 Change-making: Designing Healthy and Hospitable Environments, Cornell</li>
                 <li style="font-size: 15px; line-height: 1.6;"><strong style="font-weight: 600;">Student Administrative Assistant</strong><br>Cornell Institute for Healthy Futures — event marketing, website management, and relationships with industry and academic scholars</li>
@@ -234,7 +389,7 @@
               </ul>
             </div>
             <div>
-              <h3 style="margin: 0 0 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-600); font-weight: 600;">Selected Recognition</h3>
+              <h2 style="margin: 0 0 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">Selected Recognition</h2>
               <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;">
                 <li style="font-size: 15px; line-height: 1.6;"><strong style="font-weight: 600;">2nd Prize</strong><br>Cornell Human-Centered Design Research Poster Contest, 2025</li>
                 <li style="font-size: 15px; line-height: 1.6;"><strong style="font-weight: 600;">Exhibitor</strong><br>Cornell College of Human Ecology Fashion &amp; Design Expo, 2025</li>
@@ -252,13 +407,42 @@
 <p dir="ltr">To me, future-oriented human-centered design follows the structure of design thinking without losing sight of a broader, more nuanced humanity.</p></div>
           
           <p style="margin: 0; font-size: 17px; line-height: 1.75; text-align: left; text-wrap: pretty;">My curiosity and lateral thinking come from music. I’m a classically trained harpist of twenty years, as well as a violist and singer. I’ve performed with symphonies, earned awards for harp performance, composed my own music, and improvise with other artists, like a set with a dancer at the Museum of Wisconsin Art, or with a Chicago rap artist at Pilsen Fest. Before graduate school, I started a podcast, set to my own meandering harp soundscape, that traced findings in neuroscience and environmental psychology back to folklore and processes in the natural world. That pull between art and science drives my own creative academic work, like my panel presentation on tech-nature mimesis and digital landscapes in climate literature at MLA 2026 in Toronto.</p>
+          <section data-rf="" aria-labelledby="rf-heading" style="margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
+            <h2 id="rf-heading" style="margin: 0 0 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">Research Foundations</h2>
+            <article style="padding: 22px 24px; background: var(--color-surface); border-radius: 2px;">
+              <p style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.06em; color: var(--color-neutral-700);">Frontiers in Psychology, 2022 · Co-author</p>
+              <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.2; text-wrap: balance;">Working Memory Performance for Differentially Conditioned Stimuli</h3>
+              <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.65; text-wrap: pretty;">In a fear-conditioning study with 69 participants, people learned to associate a color with a mild shock, then completed a working memory task at two load levels. They clearly learned the threat association, but it had little effect on memory performance compared to new information.</p>
+              <p style="margin: 16px 0 0;"><a href="https://doi.org/10.3389/fpsyg.2021.811233" target="_blank" rel="noopener" style="font-size: 13px; letter-spacing: 0.06em; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px;">Read the paper →<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;"> Working Memory Performance for Differentially Conditioned Stimuli, Frontiers in Psychology (opens in a new tab)</span></a></p>
+            </article>
+            <article style="margin-top: 16px; padding: 22px 24px; background: var(--color-surface); border-radius: 2px;">
+              <p style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.06em; color: var(--color-neutral-700);">Biological Psychology, 2021 · Co-author</p>
+              <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.2; text-wrap: balance;">Neutral and threatening distracter word stimuli are unnecessarily stored in working memory but do not differ in their degree of working memory storage</h3>
+              <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.65; text-wrap: pretty;">Using EEG, we found that people store irrelevant words in working memory even when they don't need to, whether the words are threatening or neutral.</p>
+              <p style="margin: 16px 0 0;"><a href="https://doi.org/10.1016/j.biopsycho.2021.108091" target="_blank" rel="noopener" style="font-size: 13px; letter-spacing: 0.06em; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px;">Read the paper →<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;"> Neutral and threatening distracter word stimuli are unnecessarily stored in working memory, Biological Psychology (opens in a new tab)</span></a></p>
+            </article>
+          </section>
         </div>
+      </div>
+    </section>
+    <section id="listen" aria-labelledby="listen-h" tabindex="-1" style="margin-top: clamp(72px, 9vw, 120px); padding: clamp(64px, 8vw, 104px) 40px; background: var(--color-surface); scroll-margin-top: 72px;">
+      <div data-m="stack" style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 6vw, 80px); align-items: center;">
+        <div>
+          <p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--color-accent-700);">Music</p>
+          <h2 id="listen-h" style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08;">Listen</h2>
+          <p style="margin: 20px 0 0; max-width: 46ch; font-family: var(--font-heading); font-size: 24px; line-height: 1.3;">“Tango” from <em>Suite of Eight Dances</em></p>
+          <p style="margin: 6px 0 0; max-width: 46ch; font-size: 17px; line-height: 1.65;">Carlos Salzedo · performed by Sofia Mattson, harp</p>
+          <p style="margin: 12px 0 0; font-size: 14px; color: var(--color-neutral-700);">50 seconds · sound on</p>
+        </div>
+        <figure style="margin: 0;">
+          <video controls="{{ true }}" playsInline="{{ true }}" preload="metadata" poster="assets/harp-performance-still.jpg" src="assets/harp-performance.mp4" aria-label="Sofia Mattson performing Tango from Suite of Eight Dances by Carlos Salzedo on the harp, by a window beside a music stand and a monstera plant." style="width: 100%; aspect-ratio: 720 / 1046; max-height: 80vh; object-fit: contain; display: block; background: #1c1b19;"></video>
+        </figure>
       </div>
     </section>
   </sc-if>
 
   <!-- ============ PROJECT PAGES ============ -->
-  <sc-if value="{{ isProject }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ isGmaps }}" hint-placeholder-val="{{ false }}">
     <div data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 32px 40px 0;">
       <a href="#/work" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">← Back to all work</a>
     </div>
@@ -267,24 +451,36 @@
 
   <!-- ============ PROJECT TEMPLATE (shared) ============ -->
   <sc-if value="{{ isTemplate }}" hint-placeholder-val="{{ false }}">
-    <header data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 40px 40px 0;">
-      <p style="margin: 0 0 20px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-700);">{{ cur.num }} · <span style="display: {{ cur.courseDisp }};">{{ cur.course }} · </span>{{ cur.context }}</p>
-      <h1 data-m="h1" style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 46px; line-height: 1.08; max-width: 24ch; text-wrap: balance;">{{ cur.title }}</h1>
-      <div style="margin-top: 24px; display: grid; gap: 8px; max-width: 58ch;">
-        
-        
-      </div>
-      <sc-if value="{{ cur.hasLink }}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 20px 0 0;"><a href="{{ cur.link.href }}" class="btn btn-primary" target="_blank" rel="noopener" style="display: inline-flex;">{{ cur.link.label }}</a></p>
-      </sc-if>
-      <sc-if value="{{ cur.hasProto }}" hint-placeholder-val="{{ false }}">
-      <section data-m="sec" aria-label="Interactive prototype" style="max-width: 1120px; margin: 0 auto; padding: 72px 40px 0; height: 72px">
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; padding-bottom: 14px; border-bottom: 1px solid var(--color-divider);">
-          <h2 style="margin: 0; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700);">Interactive prototype</h2>
-          <a target="_blank" rel="noopener" style="font-size: 13px; letter-spacing: 0.06em; color: #5cc333; display: block" href="{{ cur.proto.src }}">Open in new tab ↗<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);"> (opens {{ cur.proto.title }} in a new tab)</span></a>
+    <header data-hero="" data-solo="{{ cur.heroSolo }}" data-screen-label="Project hero">
+      <div data-hero-text="">
+        <p style="margin: 0;"><a href="#/work" style="font-size: 14px;">← Back to all work</a></p>
+        <p style="margin: 0; font-size: 14px; color: #d7d3d3;">{{ cur.num }} · <span style="display: {{ cur.courseDisp }};">{{ cur.course }} · </span>{{ cur.context }}</p>
+        <h1 data-m="h1" style="font-size: clamp(44px, 6.2vw, 92px); max-width: 14ch; text-wrap: balance;">{{ cur.title }}</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;">
+          <sc-if value="{{ cur.hasLink }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ cur.link.href }}" class="btn btn-primary" target="_blank" rel="noopener" style="display: inline-flex; color: #e1ad66; border-color: #e1ad66;">{{ cur.link.label }}</a>
+          </sc-if>
+          <sc-if value="{{ cur.hasProto }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ cur.proto.src }}" target="_blank" rel="noopener" style="font-size: 15px;">Interactive prototype ↗<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;"> (opens {{ cur.proto.title }} in a new tab)</span></a>
+          </sc-if>
         </div>
-      </section>
-      </sc-if><dl aria-label="Project summary" style="margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px; padding: 20px 0; border-top: 1px solid var(--color-text); border-bottom: 1px solid var(--color-divider);">
+      </div>
+      <sc-if value="{{ cur.hasHeroVid }}" hint-placeholder-val="{{ false }}">
+        <div data-hero-media="" data-kind="{{ cur.heroKind }}">
+          <video ref="{{ heroVidRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" poster="{{ cur.heroPoster }}" aria-label="{{ cur.heroAlt }}" src="{{ cur.heroVid }}"></video>
+        </div>
+      </sc-if>
+      <sc-if value="{{ cur.hasHeroImg }}" hint-placeholder-val="{{ false }}">
+        <div data-hero-media="" data-kind="{{ cur.heroImgKind }}">
+          <img data-img="{{ cur.heroImg }}" alt="">
+        </div>
+      </sc-if>
+      <sc-if value="{{ cur.hasHeroVid }}" hint-placeholder-val="{{ false }}">
+        <button type="button" data-hero-pause="" onClick="{{ heroToggle }}" aria-pressed="{{ heroPaused }}">{{ heroPauseLabel }}</button>
+      </sc-if>
+    </header>
+    <div data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 40px 40px 0;">
+      <dl aria-label="Project summary" style="margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px; padding: 20px 0; border-top: 1px solid var(--color-text); border-bottom: 1px solid var(--color-divider);">
         <sc-for list="{{ cur.summary }}" as="f" hint-placeholder-count="5">
           <div style="display: grid; gap: 6px; align-content: start;">
             <dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--color-neutral-700);">{{ f.k }}</dt>
@@ -317,7 +513,7 @@
       <sc-if value="{{ cur.hasConfirm }}" hint-placeholder-val="{{ false }}">
         <p data-confirm="" style="margin: 20px 0 0; padding: 10px 14px; font-size: 13px; line-height: 1.55; background: var(--color-accent-100); border: 1px dashed var(--color-accent-700); color: var(--color-accent-900);"><strong style="font-weight: 600;">[CONFIRM]</strong> {{ cur.confirm }}</p>
       </sc-if>
-    </header>
+    </div>
 
     <div data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 72px 40px 0;">
       <dc-import name="Process Timeline" hide-lane-labels="{{ cur.solo }}" tagline="{{ cur.tagline }}" stages="{{ cur.stages }}" poster="{{ cur.keyVisual }}" hint-size="100%,900px"></dc-import>
@@ -327,14 +523,14 @@
       <figure data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 40px 40px 0; box-sizing: border-box;">
         <div data-m="stack" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
           <div style="padding: 24px; border: 1px solid var(--color-divider); border-radius: var(--radius-md);">
-            <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-600);">Without data center drone</p>
+            <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-700);">Without data center drone</p>
             <div style="display: flex; align-items: flex-end; gap: 3px; height: 48px;">
               <div style="flex: 1; height: 30%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 70%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 45%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 90%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 55%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 25%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 65%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 40%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 80%; border-radius: 2px; background-color: #5CC333"></div><div style="flex: 1; height: 35%; border-radius: 2px; background-color: #5CC333"></div>
             </div>
             <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.6;">Ithaca Falls, recorded on site — native eastern spring birdsong layered in from the Macaulay Library.</p>
           </div>
           <div style="padding: 24px; border: 1px solid var(--color-divider); border-radius: var(--radius-md);">
-            <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-600);">With data center drone</p>
+            <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-700);">With data center drone</p>
             <div style="display: flex; align-items: flex-end; gap: 3px; height: 48px;">
               <div style="flex: 1; height: 55%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 85%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 50%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 95%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 60%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 40%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 70%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 45%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 88%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div><div style="flex: 1; height: 58%; border-radius: 2px; position: relative; background-color: #5CC333"><div style="position: absolute; inset: 60% 0 0 0; background: var(--color-neutral-700); border-radius: 2px;"></div></div>
             </div>
@@ -360,12 +556,20 @@
         <ul ref="{{ gTrack }}" data-m="gtrack" tabindex="0" aria-label="Images — use the arrow keys to move between them" onKeyDown="{{ gKey }}" onScroll="{{ gScroll }}" style="list-style: none; margin: 0; padding: 0 0 10px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; position: relative; scrollbar-width: thin;">
           <sc-for list="{{ cur.gallery }}" as="g" hint-placeholder-count="2">
             <li data-m="gslide" aria-roledescription="slide" aria-label="{{ g.pos }}" style="scroll-snap-align: start; min-width: 0;">
+<sc-if value="{{ g.isImg }}" hint-placeholder-val="{{ true }}">
               <figure style="margin: 0;">
                 <button type="button" onClick="{{ openLb }}" data-src="{{ g.full }}" data-cap="{{ g.cap }}" aria-label="Enlarge image" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;">
                   <img data-img="{{ g.src }}" alt="{{ g.alt }}" class="{{ g.cls }}" loading="lazy" style="width: 100%; height: clamp(240px, 46vw, 540px); object-fit: contain; display: block; background: var(--color-surface);">
                 </button>
                 <figcaption style="margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">{{ g.cap }}</figcaption>
               </figure>
+              </sc-if>
+              <sc-if value="{{ g.isVid }}" hint-placeholder-val="{{ false }}">
+              <figure style="margin: 0;">
+                <video controls="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" poster="{{ g.poster }}" aria-label="{{ g.alt }}" src="{{ g.src }}" style="width: 100%; height: clamp(240px, 46vw, 540px); object-fit: contain; display: block; background: var(--color-surface);"></video>
+                <figcaption style="margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">{{ g.cap }}</figcaption>
+              </figure>
+              </sc-if>
             </li>
           </sc-for>
         </ul>
@@ -445,121 +649,193 @@
 
   <!-- 02 KINFOLK -->
   <sc-if value="{{ r.kinfolk }}" hint-placeholder-val="{{ false }}">
-    <article data-m="sec" data-screen-label="02 Kinfolk" style="max-width: 1120px; margin: 0 auto; padding: 0 40px">
+    <article data-kf="" data-screen-label="02 Kinfolk">
 
       <!-- AT A GLANCE -->
-      <section aria-label="At a glance" data-m="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 72px; padding: 28px 0; border-top: 2px solid var(--color-text); border-bottom: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">The problem</p><p style="margin: 0; font-family: var(--font-heading); font-size: 21px; line-height: 1.3;">Older adults want to age in place, but the digital platforms and physical third places that could keep them connected remain siloed.</p></div>
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">What we made</p><p style="margin: 0; font-family: var(--font-heading); font-size: 21px; line-height: 1.3;">A community app that uses the digital platform purely to activate real-world connection, routing neighbors with shared interests and routines to certified age-friendly venues.</p></div>
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">My role</p><p style="margin: 0; font-family: var(--font-heading); font-size: 21px; line-height: 1.3;">App developer and UX designer. Recruited and interviewed focus-group participants, researched the age-friendly business audit tool, and edited the script, voiceover, and audio for the promotional video.</p></div>
+      <section class="kf-ch" aria-label="At a glance">
+        <div class="kf-in kf-glance">
+          <div><p class="kf-eb">The problem</p><p class="kf-big">Older adults want to age in place, but the digital platforms and physical third places that could keep them connected remain siloed.</p></div>
+          <div class="kf-glance-side">
+            <div><p class="kf-eb">What we made</p><p>A community app that uses the digital platform purely to activate real-world connection, routing neighbors with shared interests and routines to certified age-friendly venues.</p></div>
+            <div><p class="kf-eb">My role</p><p>App developer and UX designer. Recruited and interviewed focus-group participants, researched the age-friendly business audit tool, and edited the script, voiceover, and audio for the promotional video.</p></div>
+          </div>
+        </div>
       </section>
 
       <!-- 01 PROBLEM -->
-      <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">01 · Problem</p><blockquote style="margin: 28px 0 0; padding-left: 20px; border-left: 2px solid var(--color-accent); font-family: var(--font-heading); font-style: italic; font-size: 24px; line-height: 1.3">"It's very difficult when you're older to meet people."<span style="display: block; margin-top: 6px; font-family: var(--font-body); font-style: normal; font-size: 13px; color: var(--color-neutral-700);">Usability focus group participant</span></blockquote></div>
-        <div>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty;">Social isolation carries a 29% increase in mortality risk, with effects comparable in magnitude to smoking or physical inactivity. 75% of US adults over 50 want to age in place, yet feel their community infrastructure is not equipped for it.</p>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty; margin-top: 18px;">Physical third places are disappearing and carry access barriers rooted in mobility, socioeconomic inequality, and cultural exclusion. Digital platforms expand reach but risk substituting shallow engagement for genuine relationships. Neither, on its own, sustains recurring community connection.</p>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty; margin-top: 18px;"><strong style="font-weight: 600;">Primary users:</strong> older adults aging in place. <strong style="font-weight: 600;">Constraint:</strong> public spaces and businesses must remain usable throughout the lifespan, so members can maintain and form connections in spaces younger people also occupy.</p>
-          
+      <section class="kf-ch kf-tint" aria-labelledby="kf-h-problem">
+        <div class="kf-in">
+          <p class="kf-eb">01 · Problem</p>
+          <h2 id="kf-h-problem" class="kf-h2">"It's very difficult when you're older to meet people."</h2>
+          <p class="kf-cite">Usability focus group participant</p>
+          <div class="kf-stats kf-stats-light">
+            <div><p class="kf-num">29%</p><p>increase in mortality risk from social isolation, comparable to smoking or physical inactivity</p></div>
+            <div><p class="kf-num">75%</p><p>of US adults over 50 want to age in place</p></div>
+          </div>
+          <div class="kf-cols">
+            <p>Social isolation carries a 29% increase in mortality risk, with effects comparable in magnitude to smoking or physical inactivity. 75% of US adults over 50 want to age in place, yet feel their community infrastructure is not equipped for it.</p>
+            <p>Physical third places are disappearing and carry access barriers rooted in mobility, socioeconomic inequality, and cultural exclusion. Digital platforms expand reach but risk substituting shallow engagement for genuine relationships. Neither, on its own, sustains recurring community connection.</p>
+          </div>
+          <p class="kf-note"><strong>Primary users:</strong> older adults aging in place. <strong>Constraint:</strong> public spaces and businesses must remain usable throughout the lifespan, so members can maintain and form connections in spaces younger people also occupy.</p>
         </div>
       </section>
 
       <!-- 02 RESEARCH -->
-      
-
-      <!-- 03 ITERATION -->
-      <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">02 · Research</p><p style="margin: 28px 0 0; max-width: 68ch; font-family: var(--font-heading); font-size: 23px; line-height: 1.3; text-wrap: pretty">Opportunity: strengthen neighborhood ties across ages and abilities by connecting <em>who</em> you can meet with <em>where</em> you can comfortably meet.</p></div>
-        <div>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty;">We analyzed competing platforms, then ran two remote needs-assessment focus groups: four participants each, older adults aged 64–84 and younger adults aged 26–27. Each 90-minute session covered ten to twelve questions across six themes; transcripts were coded in ATLAS.ti for thematic analysis.</p>
-          <div data-m="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px;">
-            <div style="padding: 20px; border: 1px solid var(--color-divider);"><p style="margin: 0 0 6px; font-family: var(--font-heading); font-weight: 600; font-size: 20px;">Nextdoor</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-neutral-800);">Broadcasts to a neighborhood; builds no relationships.</p></div>
-            <div style="padding: 20px; border: 1px solid var(--color-divider);"><p style="margin: 0 0 6px; font-family: var(--font-heading); font-weight: 600; font-size: 20px;">Wyzr</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-neutral-800);">Borrows dating-app swipe logic for friendship.</p></div>
-            <div style="padding: 20px; border: 1px solid var(--color-divider);"><p style="margin: 0 0 6px; font-family: var(--font-heading); font-weight: 600; font-size: 20px;">Wheelmap</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-neutral-800);">Catalogues accessible venues, with no social layer.</p></div>
+      <section class="kf-ch" aria-labelledby="kf-h-research">
+        <div class="kf-in">
+          <p class="kf-eb">02 · Research</p>
+          <h2 id="kf-h-research" class="kf-h2">Opportunity: strengthen neighborhood ties across ages and abilities by connecting the <em>activities</em> you want to do with <em>where</em> you can comfortably meet.</h2>
+          <p class="kf-lede">We analyzed competing platforms, then ran two remote needs-assessment focus groups: four participants each, older adults aged 64–84 and younger adults aged 26–27. Each 90-minute session covered ten to twelve questions across six themes; transcripts were coded in ATLAS.ti for thematic analysis.</p>
+          <div class="kf-cards3">
+            <div class="kf-card"><p class="kf-card-t">Nextdoor</p><p>Broadcasts to a neighborhood; builds no relationships.</p></div>
+            <div class="kf-card"><p class="kf-card-t">Wyzr</p><p>Borrows dating-app swipe logic for friendship.</p></div>
+            <div class="kf-card"><p class="kf-card-t">Wheelmap</p><p>Catalogues accessible venues, with no social layer.</p></div>
           </div>
           <figure style="margin: 28px 0 0;"><div data-m="stack" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig2a.png" data-cap="Figure 2a. Needs-assessment focus groups: barriers in social interaction and connectedness, older vs. young adults." aria-label="Enlarge: Figure 2a" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig2a.png" alt="Sankey diagram linking older and young adults to barriers: barriers to connection, barriers to intergenerational connection, barriers to socializing, negative perception toward old age, not actively seeking intergenerational connection, political divide, and safety or privacy." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig2b.png" data-cap="Figure 2b. Needs-assessment focus groups: technology usage and attitude toward digital platforms, older vs. young adults." aria-label="Enlarge: Figure 2b" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig2b.png" alt="Sankey diagram linking older and young adults to technology themes, including digital and in-person interaction with old friends and strangers, negative and positive perceptions of digital connection and social media, platform-mediated interaction, social contribution, texting, and video calling." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button></div><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 2. Needs-assessment focus groups: (a) barriers in social interaction and connectedness; (b) technology usage and attitude toward digital platforms.</figcaption></figure>
-          <p style="margin: 32px 0 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Findings that converged across both groups</p>
-          <ul style="list-style: none; margin: 0; padding: 0; display: grid; max-width: 72ch;">
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;">In-person connection preferred over digital; smartphones named as disruptive to face-to-face presence.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;">A local third place for casual, regular encounters, particularly in suburban areas where intermediate community spaces are sparse.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;">One-on-one or small-group interactions preferred over larger gatherings.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;">Shared interests, including hobbies, food, and music, as the most reliable bridge across age and individual differences.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6; border-bottom: 1px solid var(--color-divider);">Technology as a supportive scaffold for sustaining relationships, not the primary site of new connection.</li>
-          </ul>
-          
+          <h3 class="kf-h3">Findings that converged across both groups</h3>
+          <ol class="kf-findings">
+            <li>In-person connection preferred over digital; smartphones named as disruptive to face-to-face presence.</li>
+            <li>A local third place for casual, regular encounters, particularly in suburban areas where intermediate community spaces are sparse.</li>
+            <li>One-on-one or small-group interactions preferred over larger gatherings.</li>
+            <li>Shared interests, including hobbies, food, and music, as the most reliable bridge across age and individual differences.</li>
+            <li>Technology as a supportive scaffold for sustaining relationships, not the primary site of new connection.</li>
+          </ol>
         </div>
-      </section><section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">03 · Define &amp; iterate</p></div>
-        <div>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty; margin-bottom: 24px;">Four shifts redirected the design, each driven by primary user research or deliberate strategic reframing.</p>
-          <ol style="list-style: none; margin: 0; padding: 0; display: grid;">
-            <li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; padding: 20px 0; border-top: 1px solid var(--color-divider);">
-              <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We assumed</p><p style="margin: 0; font-size: 15px; line-height: 1.55;">The app would be where new connections form.</p></div>
-              <div style="grid-column: 1; grid-row: 3"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We learned · Needs assessment</p><p style="margin: 0; font-size: 15px; line-height: 1.55; width: 533px">Both age groups preferred in-person connection and framed technology as a scaffold for relationships, not the site of them.</p></div>
-              <p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600">SOLUTION<br><span style="color: rgb(32, 31, 29); font-family: &quot;Cormorant Garamond&quot;, system-ui, sans-serif; font-size: 19px; letter-spacing: normal; text-transform: none">Made it physical-first: the digital platform exists to activate real-world connection</span></p><div></div>
+      </section>
+
+      <!-- 03 DEFINE & ITERATE -->
+      <section class="kf-ch kf-tint" aria-labelledby="kf-h-shifts">
+        <div class="kf-in">
+          <p class="kf-eb">03 · Define &amp; iterate</p>
+          <h2 id="kf-h-shifts" class="kf-h2">Four shifts redirected the design</h2>
+          <p class="kf-lede">Each driven by primary user research or deliberate strategic reframing.</p>
+          <ol class="kf-shifts">
+            <li>
+              <p class="kf-shift-n">01</p>
+              <p class="kf-eb">We assumed</p><p class="kf-was">The app would be where new connections form.</p>
+              <p class="kf-eb">We learned · Needs assessment</p><p>Both age groups preferred in-person connection and framed technology as a scaffold for relationships, not the site of them.</p>
+              <p class="kf-eb kf-sol-eb">Solution</p><p class="kf-sol">Made it physical-first: the digital platform exists to activate real-world connection</p>
             </li>
-            <li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; padding: 20px 0; border-top: 1px solid var(--color-divider);">
-              <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We assumed</p><p style="margin: 0; font-size: 15px; line-height: 1.55;">An intergenerational one-on-one platform, working name ConnectGen, would serve everyone.</p></div>
-              <p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600">SOLUTION<br><span style="color: rgb(32, 31, 29); font-family: &quot;Cormorant Garamond&quot;, system-ui, sans-serif; font-size: 19px; letter-spacing: normal; text-transform: none">Centered older adults as primary users, supporting both peer and intergenerational connection</span></p><div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We learned · Walkthrough testing</p><p style="margin: 0; font-size: 15px; line-height: 1.55; width: 532px">An intergenerational-only framing made some older participants uncomfortable; several preferred same-age peers. Older-adult isolation is also the more concentrated problem, and everyone ages.</p></div>
-              
+            <li>
+              <p class="kf-shift-n">02</p>
+              <p class="kf-eb">We assumed</p><p class="kf-was">An intergenerational one-on-one platform, working name ConnectGen, would serve everyone.</p>
+              <p class="kf-eb">We learned · Walkthrough testing</p><p>An intergenerational-only framing made some older participants uncomfortable; several preferred same-age peers. Older-adult isolation is also the more concentrated problem, and everyone ages.</p>
+              <p class="kf-eb kf-sol-eb">Solution</p><p class="kf-sol">Centered older adults as primary users, supporting both peer and intergenerational connection</p>
             </li>
-            <li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; padding: 20px 0; border-top: 1px solid var(--color-divider);">
-              <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We assumed</p><p style="margin: 0; font-size: 15px; line-height: 1.55;">A dedicated new third place, designed alongside the app.</p></div>
-              <p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600">SOLUTION<br><span style="color: rgb(32, 31, 29); font-family: &quot;Cormorant Garamond&quot;, system-ui, sans-serif; font-size: 19px; letter-spacing: normal; text-transform: none">Consolidated around the app, identifying existing age-friendly venues as meetup locations</span></p><div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We learned · Internal critique</p><p style="margin: 0; font-size: 15px; line-height: 1.55; width: 536px">A new venue risked redundancy with existing venues and diluted focus across two design tracks.</p></div>
-              <div></div>
+            <li>
+              <p class="kf-shift-n">03</p>
+              <p class="kf-eb">We assumed</p><p class="kf-was">A dedicated new third place, designed alongside the app.</p>
+              <p class="kf-eb">We learned · Internal critique</p><p>A new venue risked redundancy with existing venues and diluted focus across two design tracks.</p>
+              <p class="kf-eb kf-sol-eb">Solution</p><p class="kf-sol">Consolidated around the app, identifying existing age-friendly venues as meetup locations</p>
             </li>
-            <li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; padding: 20px 0; border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider);">
-              <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We assumed</p><p style="margin: 0; font-size: 15px; line-height: 1.55;">One-on-one matching, modeled loosely on dating apps.</p></div>
-              <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">SOLUTION</p><p style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 19px; line-height: 1.25;">Made small groups of at least four members the default matching unit</p></div><div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">We learned · Older-adult and expert walkthroughs</p><p style="margin: 0; font-size: 15px; line-height: 1.55; width: 536px">One-on-one matching introduced motive ambiguity and safety concerns: "It feels a little bit like a date." Group events relieved most of them.</p></div>
-              
+            <li>
+              <p class="kf-shift-n">04</p>
+              <p class="kf-eb">We assumed</p><p class="kf-was">One-on-one matching, modeled loosely on dating apps.</p>
+              <p class="kf-eb">We learned · Older-adult and expert walkthroughs</p><p>One-on-one matching introduced motive ambiguity and safety concerns: "It feels a little bit like a date." Group events relieved most of them.</p>
+              <p class="kf-eb kf-sol-eb">Solution</p><p class="kf-sol">Made small groups of at least four members the default matching unit</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- 04 DESIGN -->
-      <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">04 · Design</p><p style="margin: 20px 0 0; color: #5cc333"><a href="https://www.figma.com/make/ZWGzFsiTLuIbsWwvCuCPPA/Intergenerational-Social-Platform?fullscreen=1&amp;t=PSLX8zhoV779Pikv-1&amp;code-node-id=0-9" target="_blank" rel="noopener" style="color: inherit">See interactive prototype</a></p></div>
-        <div>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty;">A high-fidelity, mobile-first interactive prototype built in Figma Make across five iterations, with technical specifications written as prompts to Claude. The UX centers on three actionable mechanisms to bridge digital relationships into real life: physical co-presence, recurrence, and shared memory.</p>
-          <figure style="margin: 28px 0 0;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig5.png" data-cap="Figure 5. Conceptual model of the kinfolk prototype." aria-label="Enlarge: Figure 5" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig5.png" alt="Conceptual model in four steps. Step 1, age-friendly network: a business registers for age-friendly certification using a checklist, kinfolk confirms its features, and the space enters the network. Step 2, profile and pairing: demographics, interests, weekly schedule, and needs feed a small language model that recommends pairing, alongside manual pairing. Step 3, reservation: proximity, availability, usual routine, and needs are matched to suggest a meetup time and age-friendly location; a decline asks why and generates alternatives. Step 4, Memory Map: after a brief post-meetup survey, a pin is dropped where the meetup occurred, supporting reference and reminiscence." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 5. Conceptual model of the kinfolk prototype.</figcaption></figure>
-          <figure style="margin: 28px 0 0;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig4.jpg" data-cap="Figure 4. Input-output and data flow across kinfolk’s interactive scenarios. Developed by the authors, assisted by a generative AI tool (Anthropic Claude)." aria-label="Enlarge: Figure 4" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig4.jpg" alt="Input-output and data flow diagram across four interactive scenarios: weekly intent check-in, small-group formation, post-event memory pinning, and ambient re-encounter cue. Each scenario moves from user inputs through system processing, venue and group layer, and user-facing output to a real-world action, above a shared data substrate with feedback loops." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 4. Input-output and data flow across kinfolk’s interactive scenarios. Developed by the authors, assisted by a generative AI tool.</figcaption></figure>
-          <div data-m="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px;">
-            <div style="padding: 20px; border: 1px solid var(--color-divider);"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Account · Members</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-neutral-800);">Onboarding, interests and routines, optional accessibility preferences, Memory Map.</p></div>
-            <div style="padding: 20px; border: 1px solid var(--color-divider);"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Account · Local businesses</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-neutral-800);">Self-audit across eight categories, adapted from the Tompkins County Office for the Aging's Age-Friendly Business Audit Tool.</p></div>
-            <div style="padding: 20px; border: 1px solid var(--color-divider);"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Account · Community organizations</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-neutral-800);">Post events and volunteer opportunities; anonymized attendance panel for grant reporting.</p></div>
+      <!-- 04 SEE IT WORK -->
+      <section class="kf-ch kf-dark" data-dark="" aria-labelledby="kf-h-see">
+        <div class="kf-in">
+          <p class="kf-eb">04 · Design</p>
+          <h2 id="kf-h-see" class="kf-h2">See it work</h2>
+          <p class="kf-lede">A high-fidelity, mobile-first interactive prototype built in Figma Make across five iterations, with technical specifications written as prompts to Claude. The UX centers on three actionable mechanisms to bridge digital relationships into real life: physical co-presence, recurrence, and shared memory.</p>
+          <div class="kf-player">
+            <video ref="{{ kfVidRef }}" controls="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" poster="assets/kinfolk-walkthrough-still.jpg" src="assets/kinfolk-walkthrough.mp4" onTimeUpdate="{{ kfTime }}" aria-label="Screen recording of the kinfolk prototype, sped up: onboarding, the weekly check-in, groups, the Memory Map, venues and accessibility details, booking an event, rating a meetup, and meeting neighbors." aria-describedby="kf-chap-note"></video>
+            <div class="kf-chaps">
+              <p id="kf-chap-note" class="kf-eb">Chapters · sped up 2–3×, no sound</p>
+              <ol>
+                <sc-for list="{{ kfChapters }}" as="ch" hint-placeholder-count="8">
+                  <li><button type="button" onClick="{{ ch.onClick }}" aria-current="{{ ch.current }}" data-on="{{ ch.on }}"><span class="kf-chap-t">{{ ch.time }}</span>{{ ch.label }}</button></li>
+                </sc-for>
+              </ol>
+              <p class="kf-proto"><a href="https://www.figma.com/make/ZWGzFsiTLuIbsWwvCuCPPA/Intergenerational-Social-Platform?fullscreen=1&amp;t=PSLX8zhoV779Pikv-1&amp;code-node-id=0-9" target="_blank" rel="noopener">Try the interactive prototype ↗<span class="kf-sr"> (opens in a new tab)</span></a></p>
+            </div>
           </div>
-          <p style="margin: 32px 0 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Decisions in the interface</p>
-          <ul style="list-style: none; margin: 0; padding: 0; display: grid; max-width: 72ch;">
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;">Plain-language match reasoning replaced numeric compatibility scores: "you both walk in Stewart Park on Monday mornings."</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;">Accessibility preferences across six domains (mobility, hearing, vision, transit, sensory, free text) rank venues as soft defaults rather than hard filters. For pairs, the system uses the union of both members' needs without showing either member's to the other.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6; border-bottom: 1px solid var(--color-divider);">Minimum 16pt body type, generous spacing, and a swipeable demo walkthrough after onboarding, replayable from settings.</li>
-          </ul>
-          <p style="margin: 32px 0 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Iteration log</p>
-          <ol style="list-style: none; margin: 0; padding: 0; display: grid; max-width: 72ch;">
-            <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;"><span style="font-size: 12px; color: var(--color-accent-700); font-weight: 600; padding-top: 2px;">v1</span><span>ConnectGen: intergenerational one-on-one matching, five-step onboarding, event calendar, points rewards.</span></li>
-            <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;"><span style="font-size: 12px; color: var(--color-accent-700); font-weight: 600; padding-top: 2px;">v2</span><span>Renamed kinfolk. Matching on shared rhythms and life experiences, textual match reasoning, Memory Map, business self-audit and certified badge.</span></li>
-            <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;"><span style="font-size: 12px; color: var(--color-accent-700); font-weight: 600; padding-top: 2px;">v3</span><span>Help and FAQ; accessibility-aware venue recommendations.</span></li>
-            <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;"><span style="font-size: 12px; color: var(--color-accent-700); font-weight: 600; padding-top: 2px;">v4</span><span>Restructured around the weekly intent check-in after the usability focus group. Group events became the flagship flow; community organization accounts added; interests expanded to a categorized library.</span></li>
-            <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6; border-bottom: 1px solid var(--color-divider);"><span style="font-size: 12px; color: var(--color-accent-700); font-weight: 600; padding-top: 2px;">v5</span><span>Logotype, privacy-protective member counts, photo consent for shared memories, lock-screen notification with inline RSVP.</span></li>
+        </div>
+      </section>
+
+      <!-- 05 SCENARIOS -->
+      <section class="kf-ch" aria-labelledby="kf-h-flow">
+        <div class="kf-in">
+          <p class="kf-eb">05 · How it flows</p>
+          <h2 id="kf-h-flow" class="kf-h2">Four scenarios, from a tap to a real-world meetup</h2>
+          <p class="kf-lede">User inputs are routed through matching and venue layers to produce real-world meetups and shared memories.</p>
+          <div class="kf-tabs" role="group" aria-label="Choose a scenario">
+            <sc-for list="{{ kfScenarios }}" as="sc" hint-placeholder-count="4">
+              <button type="button" onClick="{{ sc.onClick }}" aria-pressed="{{ sc.pressed }}"><span>{{ sc.num }}</span>{{ sc.name }}</button>
+            </sc-for>
+          </div>
+          <div class="kf-scen" aria-live="polite">
+            <h3 class="kf-h3">{{ kfScen.name }} <em>{{ kfScen.sub }}</em></h3>
+            <ol class="kf-flow">
+              <sc-for list="{{ kfScen.steps }}" as="st" hint-placeholder-count="5">
+                <li><p class="kf-eb">{{ st.layer }}</p><p class="kf-step-t">{{ st.t }}</p><p>{{ st.b }}</p><sc-if value="{{ st.hasTag }}" hint-placeholder-val="{{ false }}"><p class="kf-tag">→ {{ st.tag }}</p></sc-if></li>
+              </sc-for>
+            </ol>
+          </div>
+          <div class="kf-loop">
+            <p class="kf-eb">Shared data substrate &amp; feedback loops</p>
+            <ul>
+              <li>Age-friendly business audit data (from business UI) populates the venue layer used in Scenarios 1–3.</li>
+              <li>Private post-meetup ratings (Scenario 3) refine future matching (Scenarios 1 &amp; 2).</li>
+              <li>Memory pins (Scenario 3) become the anchor inputs for ambient re-encounters (Scenario 4), closing the loop from event → memory → recurrence.</li>
+            </ul>
+          </div>
+          <p class="kf-figlink"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig4.jpg" data-cap="Figure 4. Input-output and data flow across kinfolk’s interactive scenarios. Developed by the authors, assisted by a generative AI tool (Anthropic Claude).">View the full diagram (Figure 4)</button></p>
+        </div>
+      </section>
+
+      <!-- 06 SYSTEM -->
+      <section class="kf-ch kf-tint" aria-labelledby="kf-h-system">
+        <div class="kf-in">
+          <p class="kf-eb">06 · The system</p>
+          <h2 id="kf-h-system" class="kf-h2">Three accounts, one network of age-friendly places</h2>
+          <figure style="margin: 28px 0 0;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig5.png" data-cap="Figure 5. Conceptual model of the kinfolk prototype." aria-label="Enlarge: Figure 5" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig5.png" alt="Conceptual model in four steps. Step 1, age-friendly network: a business registers for age-friendly certification using a checklist, kinfolk confirms its features, and the space enters the network. Step 2, profile and pairing: demographics, interests, weekly schedule, and needs feed a small language model that recommends pairing, alongside manual pairing. Step 3, reservation: proximity, availability, usual routine, and needs are matched to suggest a meetup time and age-friendly location; a decline asks why and generates alternatives. Step 4, Memory Map: after a brief post-meetup survey, a pin is dropped where the meetup occurred, supporting reference and reminiscence." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 5. Conceptual model of the kinfolk prototype.</figcaption></figure>
+          <div class="kf-cards3">
+            <div class="kf-card"><p class="kf-card-t">Account · Members</p><p>Onboarding, interests and routines, optional accessibility preferences, Memory Map.</p></div>
+            <div class="kf-card"><p class="kf-card-t">Account · Local businesses</p><p>Self-audit across eight categories, adapted from the Tompkins County Office for the Aging's Age-Friendly Business Audit Tool.</p></div>
+            <div class="kf-card"><p class="kf-card-t">Account · Community organizations</p><p>Post events and volunteer opportunities; anonymized attendance panel for grant reporting.</p></div>
+          </div>
+          <h3 class="kf-h3">Decisions in the interface</h3>
+          <ol class="kf-findings">
+            <li>Plain-language match reasoning replaced numeric compatibility scores: "you both walk in Stewart Park on Monday mornings."</li>
+            <li>Accessibility preferences across six domains (mobility, hearing, vision, transit, sensory, free text) rank venues as soft defaults rather than hard filters. For pairs, the system uses the union of both members' needs without showing either member's to the other.</li>
+            <li>Minimum 16pt body type, generous spacing, and a swipeable demo walkthrough after onboarding, replayable from settings.</li>
+          </ol>
+          <h3 class="kf-h3">Iteration log</h3>
+          <ol class="kf-versions">
+            <li><span>v1</span><p>ConnectGen: intergenerational one-on-one matching, five-step onboarding, event calendar, points rewards.</p></li>
+            <li><span>v2</span><p>Renamed kinfolk. Matching on shared rhythms and life experiences, textual match reasoning, Memory Map, business self-audit and certified badge.</p></li>
+            <li><span>v3</span><p>Help and FAQ; accessibility-aware venue recommendations.</p></li>
+            <li><span>v4</span><p>Restructured around the weekly intent check-in after the usability focus group. Group events became the flagship flow; community organization accounts added; interests expanded to a categorized library.</p></li>
+            <li><span>v5</span><p>Logotype, privacy-protective member counts, photo consent for shared memories, lock-screen notification with inline RSVP.</p></li>
           </ol>
           <figure style="margin: 28px 0 0;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig3.jpg" data-cap="Figure 3. Original data flow design and profile interface ideation, before the first iteration." aria-label="Enlarge: Figure 3" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig3.jpg" alt="Early ideation: a data flow sketch of shapes linking a user to interests, events, discounts, and memory features, beside a phone mockup of a member profile with a request-to-meet button and shared interests." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 3. Original data flow design and profile interface ideation, before the first iteration.</figcaption></figure>
-          
         </div>
       </section>
 
-      <!-- 05 TEST -->
-      <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">05 · Test</p></div>
-        <div>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty;">A single 90-minute, moderated, semi-structured virtual focus group with eight older adults (mean age 76, range 71–82; four women, four men; California, Florida, Illinois, New York). Part one covered physical environmental facilitators and barriers to socialization; part two walked through the prototype. An optional anonymous follow-up survey measured the System Usability Scale (SUS).</p>
-          <figure style="margin: 28px 0 0;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig6.png" data-cap="Figure 6. Testing framework for the kinfolk prototype." aria-label="Enlarge: Figure 6" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig6.png" alt="Testing framework. Intervention: kinfolk, an age-friendly social app that matches older adults through shared rhythms, interests, and lived experiences, compared with a control of digital platforms that enable socialization among older adults. Mechanisms of action: physical co-presence, recurrence, and shared memory. Process outcomes: sustained social engagement and shared memory building. Primary outcome: increased socialization. Secondary outcomes: sense of belonging, autonomy, and neighborhood rootedness. Ultimate outcome: extended capability to age in place." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 6. Testing framework for the kinfolk prototype.</figcaption></figure>
-          <div data-m="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; padding: 24px 0; border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider);">
-            <div><p style="margin: 0; font-family: var(--font-heading); font-size: 44px; line-height: 1;">73.5</p><p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700);">SUS score (Good), range 60–82.5</p></div>
-            <div><p style="margin: 0; font-family: var(--font-heading); font-size: 44px; line-height: 1;">8</p><p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700);">Older adults, four states</p></div>
-            <div><p style="margin: 0; font-family: var(--font-heading); font-size: 44px; line-height: 1;">5</p><p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700);">Environmental themes for socialization</p></div>
+      <!-- 07 TEST: RESULTS BAND -->
+      <section class="kf-ch kf-dark" data-dark="" aria-labelledby="kf-h-test">
+        <div class="kf-in">
+          <p class="kf-eb">07 · Test</p>
+          <h2 id="kf-h-test" class="kf-h2">What eight older adults told us</h2>
+          <div class="kf-stats">
+            <div><p class="kf-num">73.5</p><p>SUS score (Good), range 60–82.5</p></div>
+            <div><p class="kf-num">8</p><p>Older adults, four states</p></div>
+            <div><p class="kf-num">76</p><p>Mean age, range 71–82</p></div>
+            <div><p class="kf-num">5</p><p>Environmental themes for socialization</p></div>
           </div>
+          <p class="kf-lede">A single 90-minute, moderated, semi-structured virtual focus group with eight older adults (mean age 76, range 71–82; four women, four men; California, Florida, Illinois, New York). Part one covered physical environmental facilitators and barriers to socialization; part two walked through the prototype. An optional anonymous follow-up survey measured the System Usability Scale (SUS).</p>
+        </div>
+      </section>
+      <section class="kf-ch" aria-label="Test findings">
+        <div class="kf-in">
+          <figure style="margin: 28px 0 0;"><button type="button" onClick="{{ openLb }}" data-src="assets/kinfolk-fig6.png" data-cap="Figure 6. Testing framework for the kinfolk prototype." aria-label="Enlarge: Figure 6" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;"><img src="assets/kinfolk-fig6.png" alt="Testing framework. Intervention: kinfolk, an age-friendly social app that matches older adults through shared rhythms, interests, and lived experiences, compared with a control of digital platforms that enable socialization among older adults. Mechanisms of action: physical co-presence, recurrence, and shared memory. Process outcomes: sustained social engagement and shared memory building. Primary outcome: increased socialization. Secondary outcomes: sense of belonging, autonomy, and neighborhood rootedness. Ultimate outcome: extended capability to age in place." loading="lazy" style="width: 100%; height: auto; display: block; border: 1px solid var(--color-divider); background: #fff;"></button><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Figure 6. Testing framework for the kinfolk prototype.</figcaption></figure>
           <div style="margin-top: 28px; overflow-x: auto;">
             <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 1.5;">
               <thead><tr><th style="text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;">Theme</th><th style="text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;">Facilitator</th><th style="text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;">Barrier</th></tr></thead>
@@ -573,21 +849,33 @@
             </table>
           </div>
           <figure style="margin: 32px 0 0;"><div style="overflow-x: auto;"><table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; line-height: 1.5;"><thead><tr><th style="text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; vertical-align: bottom;">Feature</th><th style="text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; vertical-align: bottom;">Task</th><th style="text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; vertical-align: bottom;">Attitude</th><th style="text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; vertical-align: bottom;">Key takeaway</th><th style="text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--color-text); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; vertical-align: bottom;">Quotes</th></tr></thead><tbody><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Profile generation</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Selection of social preferences</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Positive</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Interested in intergenerational friendships</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“I like that, ‘open to intergenerational friendship’, it’s cool.”</td></tr><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Profile generation</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Completing profile</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Positive</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Found profile generation easy</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“Very user-friendly”</td></tr><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Social pairing</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">1-on-1 matching</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Negative</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Concerned for safety and comfort; desire more verification or social credit</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“It feels a little bit like a date.” “…this would not feel safe.”</td></tr><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Age-friendly events</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Attending events</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Positive</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Relieves most safety concerns; feels like a better environment to meet new people</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“…that would be a better way to meet individual people, you know, in a group setting, and people would be more comfortable…”</td></tr><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Age-friendly events</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Continued engagement after event</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Positive</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Could allow growth of 1-on-1 friendships</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“…going to an event and seeing somebody and chatting with them, and then finding them on the app, and inviting them for coffee.”</td></tr><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Memory Map</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Putting down pins</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Mixed</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Some feel too high technological reliance; others feel it could be helpful for memory</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“I don’t think my friends would really use this…” “A map might be helpful for something that you really don’t have good clear memory…”</td></tr><tr><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-weight: 600;">Notifications</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Meetup notification</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Positive</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top;">Felt notifications could be useful and would consider attending; maybe burdensome if DM</td><td style="padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-divider); vertical-align: top; font-family: var(--font-heading); font-style: italic; font-size: 16px; line-height: 1.35;">“Yeah, it sounds more comfortable [than a DM]”</td></tr></tbody></table></div><figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--color-neutral-700); text-wrap: pretty;">Table 3. Older adult perceptions and attitudes toward platform features.</figcaption></figure>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty; margin-top: 20px;">This feedback drove the fourth iteration: the weekly intent check-in, with group events as the flagship flow.</p>
+          <p class="kf-note">This feedback drove the fourth iteration: the weekly intent check-in, with group events as the flagship flow.</p>
         </div>
       </section>
 
-      <!-- 06 NEXT -->
-      <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">06 · Next</p><h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 30px; line-height: 1.1;">What "age-friendly" should mean</h2></div>
-        <div>
-          <p style="margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.7; text-wrap: pretty;">Matching depends on venues members trust. A nationally disseminated modified Delphi survey, based on accepted age-friendly design concepts, is building consensus among older adults on what belongs in an age-friendly checklist.</p>
-          <p style="margin: 28px 0 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Open questions</p>
-          <ul style="list-style: none; margin: 0; padding: 0; display: grid; max-width: 72ch;">
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;"><strong style="font-weight: 600;">Verification governance.</strong> Who decides what counts as a verified community group, on what criteria, and with what recourse for groups that are denied.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6;"><strong style="font-weight: 600;">Privacy asymmetry.</strong> Accessibility preferences stay internal, which means the system makes inferences members cannot see.</li>
-            <li style="padding: 12px 0; border-top: 1px solid var(--color-divider); font-size: 15px; line-height: 1.6; border-bottom: 1px solid var(--color-divider);"><strong style="font-weight: 600;">In-person safety.</strong> Mitigating perceived and real risk for socially isolated older adults meeting new people.</li>
-          </ul>
+      <!-- 08 NEXT -->
+      <section class="kf-ch kf-tint" aria-labelledby="kf-h-next">
+        <div class="kf-in kf-next">
+          <div><p class="kf-eb">08 · Next</p><h2 id="kf-h-next" class="kf-h2">What "age-friendly" should mean</h2></div>
+          <div>
+            <p class="kf-lede">Matching depends on venues members trust. A nationally disseminated modified Delphi survey, based on accepted age-friendly design concepts, is building consensus among older adults on what belongs in an age-friendly checklist.</p>
+            <h3 class="kf-h3">Open questions</h3>
+            <ul class="kf-open">
+              <li><strong>Verification governance.</strong> Who decides what counts as a verified community group, on what criteria, and with what recourse for groups that are denied.</li>
+              <li><strong>Privacy asymmetry.</strong> Accessibility preferences stay internal, which means the system makes inferences members cannot see.</li>
+              <li><strong>In-person safety.</strong> Mitigating perceived and real risk for socially isolated older adults meeting new people.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE FILM -->
+      <section class="kf-ch kf-dark" data-dark="" aria-labelledby="kf-h-film">
+        <div class="kf-in">
+          <p class="kf-eb">The film</p>
+          <h2 id="kf-h-film" class="kf-h2">The kinfolk video ad</h2>
+          <p class="kf-lede">I edited the script, voiceover, and audio.</p>
+          <iframe src="{{ cur.video.src }}" title="{{ cur.video.title }}" style="width: 100%; aspect-ratio: 16 / 9; height: auto; display: block; border: 0; background: #000; margin-top: 32px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy"></iframe>
         </div>
       </section>
     </article>
@@ -824,13 +1112,13 @@
       </section>
 
       <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">02</p><h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 30px; line-height: 1.1;">Key Decisions</h2></div>
+        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">02</p><h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 30px; line-height: 1.1;">Hypotheses</h2></div>
         <div>
           <div style="padding: 0 0 20px; border-bottom: 1px solid var(--color-divider);">
-            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">i.</span> I used VR to hold the interior constant and vary only vegetation density</h3>
+            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">i.</span> High vegetation density will be associated with lower perceived restoration, while low vegetation density will yield higher perceived restoration.</h3>
           </div>
           <div style="padding: 20px 0 0;">
-            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">ii.</span> I measured personality alongside restoration</h3>
+            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">ii.</span> Personality domains of openness, extraversion, and agreeableness will predict higher ratings of perceived restoration, whereas neuroticism will predict lower ratings.</h3>
           </div>
         </div>
       </section>
@@ -851,20 +1139,20 @@
       </section>
 
       <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
-        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">02</p><h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 30px; line-height: 1.1;">Key Decisions</h2></div>
+        <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">02</p><h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 30px; line-height: 1.1;">Hypotheses</h2></div>
         <div>
           <div style="padding: 0 0 20px; border-bottom: 1px solid var(--color-divider);">
-            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">i.</span> I used the same classroom and changed which way participants faced</h3>
+            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">i.</span> Individuals facing the window would demonstrate quicker performance and fewer errors compared to the wall condition.</h3>
           </div>
           <div style="padding: 20px 0 0;">
-            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">ii.</span> I crossed orientation with age</h3>
+            <h3 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 23px; line-height: 1.2;"><span style="color: var(--color-accent-700); font-weight: 400;">ii.</span> Participants ≤ 26 years old would achieve quicker performance and fewer errors compared to those over 26.</h3>
           </div>
         </div>
       </section>
 
       <section data-m="block" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--color-divider);">
         <div><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 600;">03</p><h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 30px; line-height: 1.1;">Outcome</h2></div>
-        <div style="max-width: 68ch;"><p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty;">Against prediction, facing the window was slower on average (88.26 s vs 80.39 s) with more errors. Age moderated it: under-26s were slightly faster facing the window (72.27 s vs 74.79 s), while over-26s were markedly slower (104.25 s vs 85.98 s). At N = 8 this is a signal to replicate, not a result to act on.</p></div>
+        <div style="max-width: 68ch;"><p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty;">Against prediction, facing the window was slower on average (88.26 s vs 80.39 s) with more errors. Age moderated it: under-26s were slightly faster facing the window (72.27 s vs 74.79 s), while over-26s were markedly slower (104.25 s vs 85.98 s). At N = 8, the resulting trends of this low-power design are a signal to replicate. Also, future research should examine the effects of orientation in classrooms with windows compared to windowless classrooms, or even windows without nature views.</p></div>
       </section>
     </article>
   </sc-if>
@@ -998,14 +1286,14 @@
   <!-- PREV / NEXT -->
   <sc-if value="{{ isProject }}" hint-placeholder-val="{{ false }}">
     <nav data-m="sec" aria-label="Project navigation" style="max-width: 1120px; margin: 0 auto; padding: 96px 40px 0;">
-      <p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600);">End of project {{ curNum }} of {{ total }}</p>
+      <p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-700);">End of project {{ curNum }} of {{ total }}</p>
       <div data-m="pn" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px 0; border-top: 2px solid var(--color-text); border-bottom: 1px solid var(--color-divider);">
         <a href="{{ prev.href }}" style="display: grid; gap: 6px; color: var(--color-text);" style-hover="color: var(--color-accent-700)">
-          <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-600);">← Previous · {{ prev.num }}</span>
+          <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700);">← Previous · {{ prev.num }}</span>
           <span style="font-family: var(--font-heading); font-size: 26px; line-height: 1.15;">{{ prev.title }}</span>
         </a>
         <a href="{{ next.href }}" style="display: grid; gap: 6px; text-align: right; color: var(--color-text);" style-hover="color: var(--color-accent-700)">
-          <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-600);">Next · {{ next.num }} →</span>
+          <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700);">Next · {{ next.num }} →</span>
           <span style="font-family: var(--font-heading); font-size: 26px; line-height: 1.15;">{{ next.title }}</span>
         </a>
       </div>
@@ -1014,8 +1302,8 @@
   </sc-if>
 
   <!-- CONTACT (all pages) -->
-  <section id="contact" data-m="sec" data-screen-label="Contact" style="max-width: 1120px; margin: 0 auto; padding: 112px 40px 96px; scroll-margin-top: 72px;">
-    <div style="padding-top: 44px; border-top: 1px solid var(--color-divider);">
+  <section id="contact" data-dark="" data-screen-label="Contact" style="margin-top: clamp(72px, 9vw, 120px); padding: clamp(64px, 9vw, 112px) 40px; scroll-margin-top: 72px;">
+    <div data-m="sec" style="max-width: 1120px; margin: 0 auto; padding: 0;">
       <h2 style="margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: 40px; line-height: 1.1; max-width: 26ch;">Let's talk about what people feel in the spaces you're building.</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px;">
         <a href="mailto:smattson1229@gmail.com" class="btn btn-primary" style="display: inline-flex;">smattson1229@gmail.com</a>
@@ -1023,14 +1311,16 @@
         <a href="https://www.researchgate.net/profile/Sofia-Mattson" class="btn btn-secondary" target="_blank" rel="noopener" style="display: inline-flex;">ResearchGate</a>
         <a href="#Sofia-Mattson-CV.pdf" class="btn btn-secondary" style="display: inline-flex;">CV</a>
       </div>
-      <p style="margin: 56px 0 0; font-size: 12px; letter-spacing: 0.08em; color: var(--color-neutral-600);">Sofia E. Mattson · M.S. Human-Environment Relations, Cornell University · Ithaca, New York</p>
+      <p style="margin: 56px 0 0; font-size: 12px; letter-spacing: 0.08em; color: #cfcaca;">Sofia E. Mattson · M.S. Human-Environment Relations, Cornell University · Ithaca, New York</p>
     </div>
   </section>
+
+  </main>
 
   <!-- LIGHTBOX -->
   <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-label="Enlarged diagram" onClick="{{ closeLb }}" style="position: fixed; inset: 0; z-index: 50; background: rgba(32, 31, 29, 0.92); overflow: auto; -webkit-overflow-scrolling: touch;">
-      <button onClick="{{ closeLb }}" aria-label="Close" style="position: fixed; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.4); border-radius: 2px; background: rgba(32,31,29,0.8); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;">×</button>
+      <button ref="{{ lbCloseRef }}" onClick="{{ closeLb }}" aria-label="Close enlarged image" style="position: fixed; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.4); border-radius: 2px; background: rgba(32,31,29,0.8); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;">×</button>
       <div style="min-height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 64px 16px 24px; box-sizing: border-box; width: max-content; min-width: 100%;">
         <img data-m="lbimg" data-img="{{ lbSrc }}" alt="{{ lbCap }}" style="display: block; width: auto; max-width: min(96vw, 1800px); height: auto; margin: 0 auto; background: #fff;">
         <p style="margin: 14px auto 0; max-width: min(92vw, 900px); font-size: 13px; line-height: 1.5; color: #f3f2f2; position: sticky; left: 16px;">{{ lbCap }}</p>
@@ -1082,6 +1372,7 @@ const PD = {
     confirm: ''
   },
   kinfolk: {
+    heroVid: 'assets/kinfolk-hero-venues.mp4', heroPoster: 'assets/kinfolk-hero-venues-still.jpg', heroAlt: 'Screen recording of the kinfolk prototype: browsing certified age-friendly venues and opening their accessibility details, such as wheelchair-accessible entrances, seating, and quiet hours.', heroFramed: true, inlineMedia: true,
     course: 'DEA 6100', context: 'Team of four',
     impact: 'An average usability score of 73.5 (range 60–82.5) from older-adult testers of the prototype.',
     summary: [['Role', 'App developer and UX designer; focus-group recruiter and interviewer; audit tool researcher; script, voiceover, and audio editor for the promotional video'], ['Team', 'Clarice Meffert, Natasha Turkar, Sofia Mattson, Xiangfeng Zhou'], ['Timeline', '2026 · ongoing'], ['Methods', 'Competitive analysis, needs-assessment and usability focus groups, participatory walkthroughs, expert review, System Usability Scale, modified Delphi survey (ongoing)'], ['Tools', 'Figma Make, Claude, ATLAS.ti, Qualtrics, Zoom, Microsoft Office']],
@@ -1178,16 +1469,18 @@ const PD = {
     ],
     keyVisual: { src: 'assets/poster-leaflumen-c-web.jpg', full: 'assets/poster-leaflumen.jpg', caption: 'Research poster, designed by Sofia Mattson — 2nd prize, Cornell Human-Centered Design Research Poster Contest.', alt: 'Leaf Lumen research poster. A plant pot that doubles as an indoor air-quality alarm signals with four light states: white for acceptable air, red for poor air, flashing red for dangerous air, and blue when the plant needs water. Participants did a Stroop attention task under each light state, then completed a distraction survey, the System Usability Scale, and an affect rating of their desk. Response times tracked signal urgency, with white fastest and flashing red slowest. The system scored 79.4 on the System Usability Scale, and desk affect rose from 50.3 without Leaf Lumen to 72.7 with it.' },
     perView: 2,
+    heroVid: 'assets/leaf-lumen-orchid.mp4', heroPoster: 'assets/leaf-lumen-orchid-still.jpg', heroAlt: 'An orchid in a Leaf Lumen pot; the cove light shifts from white to red.',
     gallery: [
-      ['assets/leaflumen-state-white.jpg', 'assets/leaflumen-state-white.jpg', 'Leaf Lumen glowing white, the regular grow light.', 'White — regular grow light; air is acceptable.'],
+      ['assets/leaf-lumen-orchid.mp4', 'assets/leaf-lumen-orchid.mp4', 'Orchid in a Leaf Lumen pot; the cove light shifts from white to red.', 'White to red: the cove light shifts as air quality drops.', 'video', 'assets/leaf-lumen-orchid-still.jpg'],
       ['assets/leaflumen-state-blue.jpg', 'assets/leaflumen-state-blue.jpg', 'Leaf Lumen glowing blue: the reservoir is empty.', 'Blue — the plant needs water.'],
-      ['assets/leaflumen-state-red.jpg', 'assets/leaflumen-state-red.jpg', 'Leaf Lumen glowing red: poor indoor air quality.', 'Red — poor air quality.'],
-      ['assets/leaflumen-state-flashing.jpg', 'assets/leaflumen-state-flashing.jpg', 'Leaf Lumen flashing red: dangerous indoor air quality.', 'Flashing red — dangerous; the state that pulls attention from a focused task.']
+      ['assets/leaflumen-cove-closeup.jpg', 'assets/leaflumen-cove-closeup.jpg', 'Close-up of the cove light glowing on the textured base of a ficus.', 'The cove light up close, washing the soil and the base of the stems.'],
+      ['assets/leaflumen-expo.jpg', 'assets/leaflumen-expo.jpg', 'Sofia Mattson and Daniel Hsu presenting Leaf Lumen to visitors beside a screen and an orchid in a display case.', 'Presenting a live demo with Daniel Hsu at the Cornell Fashion & Design Expo, 2025.']
     ],
     video: { src: YT('EFW3fKz9UjE'), title: 'Leaf Lumen video', cap: 'The Leaf Lumen video. Captions on by default where available.' },
     confirm: ''
   },
   cihf: {
+    heroImg: 'assets/cihf-hero.jpg', heroBlend: true,
     course: '', context: 'Cornell Institute for Healthy Futures · Volume 7, No. 1',
     impact: 'Published as CIHF Insights Volume 7, No. 1: seven pages written, edited, and designed for a cross-disciplinary audience.',
     summary: [['Role', 'Editor and designer for the full issue'], ['Team', 'Cornell Institute for Healthy Futures (CIHF)'], ['Timeline', 'Roundtable held October 2025; Insights Published January 2026'], ['Tools', 'Adobe InDesign']],
@@ -1203,6 +1496,7 @@ const PD = {
     confirm: ''
   },
   thesis: {
+    heroImg: 'assets/thesis-hero.jpg', heroBlend: true,
     course: '', context: 'M.S. Thesis',
     impact: 'Anxiety fell further after the familiar landscape (−8.40 vs −3.62 STAI-S, d = 0.70): the predicted direction at a moderate-to-large effect.',
     summary: [['Role', 'Sole investigator'], ['Timeline', 'Defended July 2026'], ['Methods', 'Within-subjects study (N = 18), Stroop task, STAI-S, presence and place-attachment scales, 17 semi-structured interviews, thematic analysis'], ['Tools', 'Meta Quest 2, Unity, Qualtrics, psytoolkit.org, JMP, Atlas.ti']],
@@ -1223,6 +1517,7 @@ const PD = {
     confirm: ''
   },
   density: {
+    heroImg: 'assets/density-hero.jpg', heroBlend: true,
     course: 'DEA 5520', context: 'Final project poster',
     impact: 'Order and interest pulled against each other: coherence ran higher in low density, fascination higher in high density.',
     summary: [['Role', 'Sole investigator'], ['Timeline', 'Spring 2025'], ['Methods', 'Within-subjects study (N = 6), high vs low vegetation density in VR, PRS-11, TIPI'], ['Tools', 'Unity, Qualtrics, PsyToolkit, JMP']],
@@ -1239,6 +1534,7 @@ const PD = {
     confirm: ''
   },
   window: {
+    heroImg: 'assets/window-hero-charts.jpg', heroBlend: 'chart',
     course: 'DEA 6560', context: 'Poster',
     impact: 'Facing the window markedly slowed participants over 26 (104.25 s vs 85.98 s), a signal to replicate.',
     summary: [['Role', 'Sole investigator'], ['Timeline', 'Fall 2024'], ['Methods', 'Post-test-only 2×2 between-subjects study (N = 8), orientation × age, Trail Making Test A and B, statistics computed by hand'], ['Tools', 'Qualtrics, PsyToolkit']],
@@ -1258,23 +1554,57 @@ const DOMAINS = ['Healthcare', 'Workplace & Environment', 'Aging & Community', '
 const MEDIA = ['Digital Product / UI', 'Spatial Design', 'Physical Prototype', 'Research Study', 'Publication'];
 const pad = n => String(n).padStart(2, '0');
 
+const KF_CHAPTERS = [[0, 'Onboarding'], [8.1, 'Weekly check-in'], [13.1, 'Groups'], [19.1, 'Memory Map'], [32.1, 'Venues & accessibility'], [42.1, 'Events & booking'], [52.6, 'Rate & connect'], [61.1, 'Neighbors & meetups']];
+const KF_LAYERS = ['User inputs', 'System processing', 'Venue / group layer', 'User-facing output', 'Real-world action'];
+const KF_SCEN = [
+  { name: 'Weekly Intent Check-In', sub: '"What are you up for this week?"', steps: [
+    ['User taps one of:', 'Join a group event · Meet one-on-one · Volunteer with others'],
+    ['Route to track', 'Filter candidate matches by stated intent + interests + rhythms + needs'],
+    ['Pull from', 'Age-friendly venue pool · Open community groups · Org-posted events'],
+    ['Personalized dashboard', 'showing 2–4 suggested opportunities for the week with reasoning labels'],
+    ['User selects intent', "orienting the week's socialization without forcing a meetup"] ] },
+  { name: 'Small-Group Formation', sub: 'System-suggested meetup of ≥4 nearby neighbors', steps: [
+    ['Profile data drawn from:', 'Interests · Weekly rhythms (optional) · Life experiences (optional) · Accessibility needs'],
+    ['Match ≥4 nearby members', 'on shared interest / rhythm / experience. Compute UNION of accessibility needs.'],
+    ['Filter age-friendly venues', "that satisfy the union of all members' needs. Tentatively reserve seating. Surface accessibility specs."],
+    ['Push notification', 'with date/time, venue, shared match reason, accessibility summary, RSVP buttons'],
+    ['Member attends', 'in-person meetup. Group is locked once 4+ members confirm.', 'Co-presence'] ] },
+  { name: 'Post-Event Memory Pinning', sub: 'Reminiscence support after a meetup', steps: [
+    ['After meetup, user enters:', 'Short text note · Optional photo (up to 3) · Who they met with · Rating (optional)'],
+    ['Geocode to venue location.', 'Generate consent prompts for each co-attendee. Store private rating to refine future suggestions.'],
+    ['Pin attaches to venue', "on user's private map. Co-attendees get notification → consent to add to their own map."],
+    ['Shared memory pin', 'appears on the map of each consenting member, with date, photos, and shared note'],
+    ['Members reminisce', 'about a shared past tied to a real location.', 'Shared memory building'] ] },
+  { name: 'Ambient Re-Encounter Cue', sub: 'Recurrence prompts surface when paths cross again', steps: [
+    ['Two members are co-present at a place', 'where they previously pinned a shared memory. (Both have opted in.)'],
+    ['Match current location against shared pins.', 'Surface the relevant memory if both members have consented to recall.'],
+    ['Venue acts as anchor', 'tying past co-presence to present co-presence. No new reservation; surfacing is passive.'],
+    ['In-app card surfaces', 'quietly: "You and Raymond have been here before" with the prior memory preview attached.'],
+    ['Members recognize', 'one another and may reconnect in person.', 'Recurrence as mechanism of action'] ] }
+];
+
 class Component extends DCLogic {
   syncImgs() { const bank = {}; document.querySelectorAll('img[data-key]').forEach(b => { bank[b.getAttribute('data-key')] = b.getAttribute('src'); }); document.querySelectorAll('img[data-img]').forEach(i => { const k = i.getAttribute('data-img'); const s = bank[k] || k; if (s && i.getAttribute('src') !== s) i.setAttribute('src', s); }); }
-  componentDidUpdate(pp, ps) { this.syncImgs(); if (ps && ps.pid !== this.state.pid) { if (this.gTrack.current) this.gTrack.current.scrollLeft = 0; if (this.state.gi) this.setState({ gi: 0 }); } }
-  state = { menuOpen: false, route: 'home', pid: null, dom: null, med: null, lb: null, view: 'grid', gi: 0, gPlay: null, gHold: false };
+  componentDidUpdate(pp, ps) { this.syncImgs();  if (ps && ps.pid !== this.state.pid) { if (this.gTrack.current) this.gTrack.current.scrollLeft = 0; if (this.state.gi) this.setState({ gi: 0 }); } }
+  state = { menuOpen: false, route: 'home', pid: null, dom: null, med: null, lb: null, view: 'grid', gi: 0, gPlay: null, gHold: false, heroPaused: false, kfS: 0, kfCh: 0 }
+  kfVidRef = React.createRef();
+  heroVidRef = React.createRef();
+  heroPlay() { setTimeout(() => { const v = this.heroVidRef.current; if (!v) return; v.muted = true; if (this.rm || this.state.heroPaused) { v.pause(); return; } const p = v.play(); if (p && p.catch) p.catch(() => {}); }, 60); };
   gTrack = React.createRef();
+  lbCloseRef = React.createRef();
   gSlides() { const t = this.gTrack.current; return t ? Array.from(t.querySelectorAll('[data-m="gslide"]')) : []; }
   gMax() { const t = this.gTrack.current, s = this.gSlides(); if (!t || !s.length) return 0; const vis = Math.max(1, Math.round(t.clientWidth / s[0].offsetWidth)); return Math.max(0, s.length - vis); }
   gGo(i, wrap) { const t = this.gTrack.current, s = this.gSlides(); if (!t || !s.length) return; const max = this.gMax(); if (i > max) i = wrap ? 0 : max; if (i < 0) i = wrap ? max : 0; t.scrollTo({ left: s[i].offsetLeft - s[0].offsetLeft }); this.setState({ gi: i }); }
   gPlaying() { return this.state.gPlay === null ? !this.rm : this.state.gPlay; }
 
-  componentDidMount() { this.syncImgs(); setTimeout(() => this.syncImgs(), 0);
+  componentDidMount() { this.syncImgs(); setTimeout(() => this.syncImgs(), 0); try { document.documentElement.lang = 'en'; } catch (e) {}
     this._onHash = () => this.readHash(true);
-    this._onKey = e => { if (e.key === 'Escape' && this.state.lb) this.setState({ lb: null }); };
+    this._onKey = e => { if (e.key === 'Escape' && this.state.lb) this.setState({ lb: null }, () => this.lbRestore()); };
     window.addEventListener('hashchange', this._onHash);
     window.addEventListener('keydown', this._onKey);
     this.rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._gt = setInterval(() => { if (this.state.route === 'project' && this.gPlaying() && !this.state.gHold && !this.state.lb && this.gSlides().length > 1) this.gGo(this.state.gi + 1, true); }, 6000);
+    if (this.rm) this.setState({ heroPaused: true });
     this.readHash(false);
   }
   componentWillUnmount() {
@@ -1291,6 +1621,21 @@ class Component extends DCLogic {
     try { history.replaceState(null, '', href); } catch (err) {}
     this.readHash(true, href);
   };
+  lbFocusClose() { let n = 0; const tick = () => { const c = document.querySelector('[aria-label="Close enlarged image"]'); if (c) c.focus(); else if (n++ < 20) setTimeout(tick, 25); }; setTimeout(tick, 0); }
+  lbRestore() { const r = this._lbOpener; this._lbOpener = null; if (r) setTimeout(() => { if (r.isConnected) r.focus(); }, 30); }
+  setTitle() {
+    const { route, pid } = this.state; const base = 'Sofia Mattson — Researcher & Designer';
+    let t = base;
+    if (route === 'about') t = 'About — Sofia Mattson';
+    else if (route === 'project') { const q = P.find(x => x.id === pid); if (q) t = q.title + ' — Sofia Mattson'; }
+    try { document.title = t; } catch (e) {}
+  }
+  focusHeading() {
+    const m = document.getElementById('main'); if (!m) return;
+    const h = m.querySelector('h1') || m;
+    if (h !== m) { h.setAttribute('tabindex', '-1'); h.setAttribute('data-route-focus', ''); }
+    try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
+  }
   readHash(scroll, href) {
     const h = (href != null ? href : (window.location.hash || '')).replace(/^#\/?/, '');
     const parts = h.split('/');
@@ -1301,6 +1646,9 @@ class Component extends DCLogic {
     else if (parts[0] === 'work') target = 'work';
     else if (parts[0] === 'contact') { route = this.state.route === 'home' ? 'home' : this.state.route; target = 'contact'; }
     this.setState({ route, pid: route === 'project' ? pid : null, menuOpen: false, lb: null }, () => {
+      this.setTitle();
+      this.heroPlay();
+      if (scroll && !target) requestAnimationFrame(() => this.focusHeading());
       if (!scroll && !target) return;
       requestAnimationFrame(() => {
         const el = target && document.getElementById(target);
@@ -1338,7 +1686,7 @@ class Component extends DCLogic {
 
     const d = PD[cur.id] || {};
     const courseOn = this.props.showCourseCodes ?? true;
-    const gal = (d.gallery || []).map((g, k, a) => ({ src: g[0], full: g[1], alt: g[2], cap: g[3], cls: /\.png$/.test(g[0]) ? '' : 'plate', pos: (k + 1) + ' of ' + a.length }));
+    const gal = (d.gallery || []).map((g, k, a) => ({ src: g[0], full: g[1], alt: g[2], cap: g[3], cls: /\.png$/.test(g[0]) ? '' : 'plate', pos: (k + 1) + ' of ' + a.length, isVid: g[4] === 'video', isImg: g[4] !== 'video', poster: g[5] || '' }));
     const STATUS = { impl: 'Implemented', proto: 'Prototyped', concept: 'Designed (concept)' };
     const curD = {
       id: cur.id, title: cur.title, num: pad(idx + 1),
@@ -1350,8 +1698,11 @@ class Component extends DCLogic {
       hasAi: !!(d.ai && d.ai.length),
       ai: (d.ai || []).map(a => ({ name: a[0], status: STATUS[a[2]] })),
       stages: d.stages || [], keyVisual: d.keyVisual === undefined ? null : d.keyVisual,
-      hasGallery: gal.length > 0, galleryMulti: gal.length > 1, gallery: gal, perView: String(d.perView || 1),
-      hasVideo: !!d.video, video: d.video || {},
+      hasGallery: gal.length > 0 && !d.inlineMedia,
+      hasHeroVid: !!d.heroVid, heroImgKind: d.heroBlend === 'chart' ? 'chart' : d.heroBlend ? 'blend' : 'img', heroKind: d.heroFramed ? 'img' : 'vid', heroVid: d.heroVid || '', heroPoster: d.heroPoster || '', heroAlt: d.heroAlt || '',
+      hasHeroImg: !d.heroVid && !!(d.heroImg || cur.img), heroImg: d.heroImg || cur.img || '',
+      heroSolo: (!d.heroVid && !(d.heroImg || cur.img)) ? 'true' : 'false', galleryMulti: gal.length > 1, gallery: gal, perView: String(d.perView || 1),
+      hasVideo: !!d.video && !d.inlineMedia, video: d.video || {},
       hasProto: !!d.proto, proto: d.proto || {},
       hasLink: !!d.link, link: d.link || {},
       hasConfirm: !!d.confirm, confirm: d.confirm || ''
@@ -1382,6 +1733,18 @@ class Component extends DCLogic {
       isProject: route === 'project',
       isTemplate: route === 'project' && !cur.custom,
       linkNav: this.linkNav,
+      kfVidRef: this.kfVidRef,
+      kfTime: (e) => { const t = e.target.currentTime; let k = 0; KF_CHAPTERS.forEach((c, i) => { if (t >= c[0] - 0.05) k = i; }); if (k !== this.state.kfCh) this.setState({ kfCh: k }); },
+      kfChapters: KF_CHAPTERS.map((c, i) => ({ label: c[1], time: Math.floor(c[0] / 60) + ':' + String(Math.floor(c[0] % 60)).padStart(2, '0'), on: i === this.state.kfCh ? 'true' : 'false', current: i === this.state.kfCh ? 'true' : 'false', onClick: () => { const v = this.kfVidRef.current; if (v) { v.currentTime = c[0] + 0.05; const p = v.play(); if (p && p.catch) p.catch(() => {}); } this.setState({ kfCh: i }); } })),
+      kfScenarios: KF_SCEN.map((sc, i) => ({ num: '0' + (i + 1), name: sc.name, pressed: i === this.state.kfS ? 'true' : 'false', onClick: () => this.setState({ kfS: i }) })),
+      kfScen: { name: KF_SCEN[this.state.kfS].name, sub: KF_SCEN[this.state.kfS].sub, steps: KF_SCEN[this.state.kfS].steps.map((x, j) => ({ layer: KF_LAYERS[j], t: x[0], b: x[1], tag: x[2] || '', hasTag: !!x[2] })) },
+      heroVidRef: this.heroVidRef,
+      toListen: (e) => { e.preventDefault(); e.stopPropagation(); const el = document.getElementById('listen'); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); } },
+      heroPaused: this.state.heroPaused,
+      heroPauseLabel: this.state.heroPaused ? 'Play video' : 'Pause video',
+      heroToggle: () => { const v = this.heroVidRef.current; if (!v) return; if (v.paused) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); this.setState({ heroPaused: false }); } else { v.pause(); this.setState({ heroPaused: true }); } },
+      lbCloseRef: this.lbCloseRef,
+      skipToMain: e => { e.preventDefault(); const m = document.getElementById('main'); if (m) m.focus(); },
       isGmaps: route === 'project' && pid === 'google-maps-ane',
       cards, domainChips, mediumChips,
       noResults: cards.length === 0,
@@ -1394,8 +1757,8 @@ class Component extends DCLogic {
       hideConfirm: (this.props.showConfirmFlags ?? true) ? 'false' : 'true',
       portraitRadius: portrait === 'Rounded' ? '6px' : '0',
       lbOpen: !!lb, lbSrc: lb ? lb.src : '', lbCap: lb ? lb.cap : '',
-      openLb: e => { const t = e.currentTarget; this.setState({ lb: { src: t.getAttribute('data-src'), cap: t.getAttribute('data-cap') } }); },
-      closeLb: e => { if (e && e.target && e.target.tagName === 'IMG') return; this.setState({ lb: null }); },
+      openLb: e => { const t = e.currentTarget; this._lbOpener = t; this.setState({ lb: { src: t.getAttribute('data-src'), cap: t.getAttribute('data-cap') } }, () => this.lbFocusClose()); },
+      closeLb: e => { if (e && e.target && e.target.tagName === 'IMG') return; this.setState({ lb: null }, () => this.lbRestore()); },
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false })
